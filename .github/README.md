@@ -4,7 +4,9 @@
 </div>
 
 ---
+
 # Prerequisites
+
 Make sure you have `make`, `git` and `gcc` installed on your machine before you start.
 You should look up how to install them if you don't have them on your system, using an appropriate package manager,
 like `winget` (Windows), or `brew` (MacOS)
@@ -13,12 +15,14 @@ Everything I've listed below needs to be run on the terminal. On windows, this w
 Windows Terminal, and on MacOS, this would be ITerm2/Terminal.app
 
 ---
+
 # How do I get this repository on my machine?
 
 First, navigate to some folder where you want to store a new `Compiler-Construction`
 folder containing all of these files you see above.
 
 Then, run this command on your terminal:
+
 ```bash
 git clone https://github.com/cross-codes/Compiler-Construction.git
 ```
@@ -29,12 +33,14 @@ please look up the instructions on setting it up on the internet.
 You'll know this has worked correctly when you have a `Compiler-Construction` folder with all these files in it
 
 ---
+
 # How do I contribute?
 
 I've used a bit of an anti-pattern here when it comes to regular git workflows.
 Each of you have a branch with your name. Please work on your own branches only.
 
 First switch to your branch. For example, sania would do:
+
 ```bash
 git checkout sania
 ```
@@ -59,6 +65,7 @@ git push origin <branch-name> # This updates the repo on GitHub as well
 Once you are done, send a message, and I will merge into master once verified. We can discuss on the group too
 
 ---
+
 # Lexer details
 
 The PDF of the DFA is attached in this repository, It is the same one uploaded on the group.
@@ -68,6 +75,8 @@ will not be labelled for plagiarism (who even thinks of using OOP in C?), and (i
 
 The file you'll have to edit is `src/Lexer/lexer_t.c`. Comments for every function are provided in their associated
 header files (`.h` files).
+
+You'll have to write code for each of your cases (state number). Be sure to update the code for case 0 that takes you to the associated state in the first place!
 
 The main function with the enormous switch cases is the `next_token` function. This simply returns the next token.
 
@@ -79,13 +88,32 @@ I have implemented the branch for `<`. Notice how only the cases corresponding t
 
 I have also implemented the branches corresponding to states 35 - 40. Notice how we do actions corresponding to the action table.
 
+I'd recommend you trace through from 0 to these two branches and see how I've written things. I may have made mistakes too!
+
 You also need to keep building the lexeme as you progress through states because other functions can't just handle the token; they also need the lexeme.
 
 ---
+
 # Changes from the original DFA
 
 One of the actions corresponding to numbers was to convert the string into a number. This is not necessary, because
-we are ultimately printing the data, and hence everything can be strings. Luckily this compiler construction project does not include a code-generation phase, so we don't have to actually enforce number-like behaviour (group operations like +, -, *, / will never be tested)
+we are ultimately printing the data, and hence everything can be strings. Luckily this compiler construction project does not include a code-generation phase, so we don't have to actually enforce number-like behaviour (group operations like +, -, \*, / will never be tested)
+
+---
+
+# How do I know if I am correct? And how do I compile/test my code?
+
+I made a makefile that does everything for you!
+
+Simply run `make`, This will handle all the includes, all the weird C macro expansions I've done, and create a clean executable called `compiler`. You can run this from your terminal using:
+
+```bash
+./compiler <src_file> <dst_file>
+```
+
+These two arguments are useful for testing! Simply modify the testcases file and enter some random text that you want tokenized. Then pass some new file (I have res.txt in this repo) for `dst_file` and see what the tokenizer did!
+
+This is great for your workflow and for testing. See my `testcases.txt` file, and then see my `res.txt` file. The latter is what the program created. You'll see that the lexer even points out an error for `b1`. See if the rest of the results match as expected
 
 ---
 

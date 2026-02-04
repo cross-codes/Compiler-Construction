@@ -1,1 +1,5 @@
-Line number: 2	 Lexeme: <	 Token: TK_LT
+Line number: 1	 Lexeme: <	 Token: TK_LT
+Line number: 1	 Lexeme: <---	 Token: TK_ASSIGNOP
+Line number: 1	 Lexeme: <=	 Token: TK_LE
+Line number: 1	 Lexeme: abcde	 Token: TK_FIELDID
+Line number: 1	 Lexeme: ba	 Token: TK_FIELDID

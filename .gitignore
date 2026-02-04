@@ -1,6 +1,7 @@
 ### C ###
 # Prerequisites
 *.d
+compiler
 
 # Object files
 *.o

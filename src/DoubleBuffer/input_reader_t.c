@@ -38,14 +38,6 @@ static char next_char(input_reader_t* ir) {
     if (c == EOF)
       return EOF;
 
-    if (c == ' ' || c == '\t' || c == '\r') {
-      continue;
-    }
-
-    if (c == '\n') {
-      ir->lnn++;
-    }
-
     return c;
   }
 }

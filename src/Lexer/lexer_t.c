@@ -1,4 +1,5 @@
 #include "lexer_t.h"
+#include <ctype.h>
 #include <stdbool.h>
 #include <stdlib.h>
 
@@ -29,7 +30,9 @@ token_t next_token(lexer_t* lx) {
         if (c == EOF)
           return TK_EOF;
 
-        if (c == '[') {
+        if (c == ' ' || c == '\t') {
+          continue;
+        } else if (c == '[') {
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 1);
@@ -38,6 +41,16 @@ token_t next_token(lexer_t* lx) {
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 24);
+          continue;
+        } else if (c == 'a' || (c >= 'e' && c <= 'z')) {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 35);
+          continue;
+        } else if (c >= 'b' && c <= 'd') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 37);
           continue;
         }
         //[AKSHAJ] you need to add all the first choices here before going on to
@@ -118,23 +131,51 @@ token_t next_token(lexer_t* lx) {
           CALL(lx->dfa, go_to, 29);
           continue;
         } /*[AKSHAJ] this is how we handle 'other' */ else {
-          //[AKSHAJ] See how we took care of retracting case?? (oop ftw!!!)
-          CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, 30);
           continue;
         }
 
       case 25:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '-') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 26);
+          continue;
+        } else {
+          // [AKSHAJ] Invalid input, DFA does to implicit trap state
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          continue;
+        }
 
       case 26:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '-') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 27);
+          continue;
+        } else {
+          // [AKSHAJ] Invalid input, DFA does to implicit trap state
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          continue;
+        }
 
       case 27:
+        return TK_ASSIGNOP;
 
       case 28:
 
       case 29:
+        return TK_LE;
 
       case 30:
+        //[AKSHAJ] See how we took care of retracting case?? (oop ftw!!!)
+        CALL(lx->reader, retract, 1);
         return TK_LT;
 
       case 31:
@@ -146,16 +187,89 @@ token_t next_token(lexer_t* lx) {
       case 34:
 
       case 35:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (isalpha(c)) {
+          // This is our a-z loop
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 35);
+          continue;
+        } else {
+          // [AKSHAJ] This is our other.
+          CALL(lx->dfa, go_to, 36);
+          continue;
+        }
 
       case 36:
+        CALL(lx->reader, retract, 1);
+        // This is the most complex part of the action table, reduced to two
+        // lines thanks to the power of OOP
+        symbol_table_entry_t* entry =
+            CALL(lx->st, lookup_or_insert, lx->curr_lxm, TK_FIELDID,
+                 lx->reader->lnn);
+        return entry->token;
 
       case 37:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (isalpha(c)) {
+          // This is our a-z loop
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 35);
+          continue;
+        } else if (c >= '2' && c <= '7') {
+          // [AKSHAJ] This is our 2 - 7.
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 38);
+          continue;
+        } else {
+          // Trap!
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          continue;
+        }
 
       case 38:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= 'b' && c <= 'd') {
+          // This is our b-d loop
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 38);
+          continue;
+        } else if (c >= '2' && c <= '7') {
+          // [AKSHAJ] This is our 2 - 7.
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 40);
+          continue;
+        } else {
+          // [AKSHAJ] This is our other
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 39);
+          continue;
+        }
 
       case 39:
+        // [AKSHAJ] Should be straightforward no?
+        CALL(lx->reader, retract, 1);
+        if (lex_len <= 20) {
+          return TK_ID;
+        } else {
+          CALL(lx->dfa, go_to, TK_ERROR);
+          continue;
+        }
 
       case 40:
+        c = CALL_NOARGS(lx->reader, next_char);
+        // [AKSHAJ] There is only an other here
+        lx->curr_lxm[lex_len++] = c;
+        lx->curr_lxm[lex_len]   = '\0';
+        CALL(lx->dfa, go_to, 39);
+        continue;
 
       case 41:
 
