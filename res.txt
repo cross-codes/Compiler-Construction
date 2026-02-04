@@ -1,0 +1,1 @@
+Line number: 2	 Lexeme: <	 Token: TK_LT
