@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -std=c99 -g -I./src
 TARGET = compiler
 
 ifeq ($(OS),Windows_NT)
-    SRCS := $(recursive_find_c_files)
+    SRCS := $(wildcard src/*.c) $(wildcard src/*/*.c) $(wildcard src/*/*/*.c)
     MKDIR = if not exist $(subst /,\,$(dir $@)) mkdir $(subst /,\,$(dir $@))
     RM = rmdir /s /q
     CLEAN_TARGET = if exist build $(RM) build && if exist $(TARGET).exe del $(TARGET).exe
@@ -32,7 +32,3 @@ clean:
 	$(CLEAN_TARGET)
 
 .PHONY: all clean
-
-ifeq ($(OS),Windows_NT)
-SRCS = $(wildcard src/*.c) $(wildcard src/*/*.c) $(wildcard src/*/*/*.c)
-endif
