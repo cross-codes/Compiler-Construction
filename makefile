@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -std=c99 -g -I./src
 TARGET = compiler
 
 ifeq ($(OS),Windows_NT)
-    SRCS := $(recursive_find_c_files) # See helper below
+    SRCS := $(recursive_find_c_files)
     MKDIR = if not exist $(subst /,\,$(dir $@)) mkdir $(subst /,\,$(dir $@))
     RM = rmdir /s /q
     CLEAN_TARGET = if exist build $(RM) build && if exist $(TARGET).exe del $(TARGET).exe

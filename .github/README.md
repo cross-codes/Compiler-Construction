@@ -111,6 +111,8 @@ Simply run `make`, This will handle all the includes, all the weird C macro expa
 ./compiler <src_file> <dst_file>
 ```
 
+(On windows, you'd use `./compiler.exe`)
+
 These two arguments are useful for testing! Simply modify the testcases file and enter some random text that you want tokenized. Then pass some new file (I have res.txt in this repo) for `dst_file` and see what the tokenizer did!
 
 This is great for your workflow and for testing. See my `testcases.txt` file, and then see my `res.txt` file. The latter is what the program created. You'll see that the lexer even points out an error for `b1` (run the executable to see this!). See if the rest of the results match as expected.
