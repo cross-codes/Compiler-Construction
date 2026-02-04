@@ -113,7 +113,28 @@ Simply run `make`, This will handle all the includes, all the weird C macro expa
 
 These two arguments are useful for testing! Simply modify the testcases file and enter some random text that you want tokenized. Then pass some new file (I have res.txt in this repo) for `dst_file` and see what the tokenizer did!
 
-This is great for your workflow and for testing. See my `testcases.txt` file, and then see my `res.txt` file. The latter is what the program created. You'll see that the lexer even points out an error for `b1`. See if the rest of the results match as expected
+This is great for your workflow and for testing. See my `testcases.txt` file, and then see my `res.txt` file. The latter is what the program created. You'll see that the lexer even points out an error for `b1` (run the executable to see this!). See if the rest of the results match as expected.
+
+---
+
+# Pro tips (So you don't die like me)
+
+Building Lexemes: Always update the lexeme buffer: lx->curr_lxm[lex_len++] = c; lx->curr_lxm[lex_len] = '\0';
+
+Moving States: Use CALL(lx->dfa, go_to, NEXT_STATE); followed immediately by continue;.
+
+Accepting: If your state is an "Accepting State," use return TK_WHATEVER;. No continue is needed after a return.
+
+Retracting: If your state is an "Other" transition, remember to CALL(lx->reader, retract, 1); before returning!
+
+---
+
+# What states do I contribute to?
+
+Sania: 41 - 50, 58, 23
+Avni: 51 - 54, 34, 19 - 22
+Shaswat: 55 - 57, 1 - 12
+Nandini: 31 - 33, 13 - 18
 
 ---
 
