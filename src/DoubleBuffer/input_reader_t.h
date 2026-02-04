@@ -14,8 +14,7 @@ struct input_reader_t {
   int lnn;
 
   /*
-   * Reads the next character. This function skips whitespace and tabs, but not
-   * newlines
+   * Reads the next character. This function does not skip whitespace or tabs
    *
    * Usage: CALL_NOARGS(ir, next_char)
    */

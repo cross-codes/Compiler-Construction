@@ -82,7 +82,7 @@ The main function with the enormous switch cases is the `next_token` function. T
 
 Notice how there is a function called `dumpf`. This does our job of writing the tokens into a new file.
 
-`next_token` is designed to simply return TOKENS. Only when it encounters an error is when the function performs the side effect of printing the `stderror` (look at case ERROR_STATE). All the other functions handle printing the lexeme and so on.
+`next_token` is designed to simply return TOKENS. Only when it encounters an error is when the function performs the side effect of printing to `stderror` (look at case ERROR_STATE). All the other functions handle printing the lexeme and so on.
 
 I have implemented the branch for `<`. Notice how only the cases corresponding to accept states return a token.
 
