@@ -101,7 +101,7 @@ we are ultimately printing the data, and hence everything can be strings. Luckil
 
 ---
 
-# How do I know if I am correct? And how do I compile/test my code?
+# How do I compile and test my code?
 
 I made a makefile that does everything for you!
 
@@ -119,21 +119,30 @@ This is great for your workflow and for testing. See my `testcases.txt` file, an
 
 # Pro tips (So you don't die like me)
 
-Building Lexemes: Always update the lexeme buffer: lx->curr_lxm[lex_len++] = c; lx->curr_lxm[lex_len] = '\0';
+Building Lexemes: Always update the lexeme buffer:
 
-Moving States: Use CALL(lx->dfa, go_to, NEXT_STATE); followed immediately by continue;.
+```c
+lx->curr_lxm[lex_len++] = c; lx->curr_lxm[lex_len] = '\0';
+```
 
-Accepting: If your state is an "Accepting State," use return TK_WHATEVER;. No continue is needed after a return.
+Moving States: Use `CALL(lx->dfa, go_to, NEXT_STATE);` followed immediately by `continue;`.
 
-Retracting: If your state is an "Other" transition, remember to CALL(lx->reader, retract, 1); before returning!
+Accepting: If your state is an "Accepting State," use return TK_WHATEVER;. No `continue` is needed after a `return`.
+
+Retracting: If your state is an "Other" transition, remember to `CALL(lx->reader, retract, 1);` before returning!
 
 ---
 
 # What states do I contribute to?
 
+Even if they don't look it, this is an equal workload split!
+
 Sania: 41 - 50, 58, 23
+
 Avni: 51 - 54, 34, 19 - 22
+
 Shaswat: 55 - 57, 1 - 12
+
 Nandini: 31 - 33, 13 - 18
 
 ---
