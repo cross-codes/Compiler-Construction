@@ -1,23 +1,36 @@
 #include "lexer_t.h"
 #include <ctype.h>
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stdlib.h>
 
 #define ERROR_STATE 69
 
+char ERROR_MSG[ERROR_BUF_MAX_SIZE];
+
 void dumpf(lexer_t* lx, FILE* file) {
   while (true) {
-    token_t token = CALL_NOARGS(lx, next_token);
+    token_t token = CALL(lx, next_token, file);
     if (token == TK_EOF) {
       break;
     } else if (token != TK_ERROR) {
-      fprintf(file, "Line number: %d\t Lexeme: %s\t Token: %s\n",
+      fprintf(file, "Line no. %d\t Lexeme %s\t Token %s\n",
               lx->reader->lnn, lx->curr_lxm, TOKEN_TO_STRING(token));
     }
   }
 }
 
-token_t next_token(lexer_t* lx) {
+void log_error(const char* fmt, ...) {
+  char detail_buffer[256];
+  va_list args;
+  va_start(args, fmt);
+  vsnprintf(detail_buffer, sizeof(detail_buffer), fmt, args);
+  va_end(args);
+
+  snprintf(ERROR_MSG, sizeof(ERROR_MSG), "[ERROR]: %s", detail_buffer);
+}
+
+token_t next_token(lexer_t* lx, FILE* err_file) {
   int lex_len        = 0;
   lx->dfa->state_num = 0;
   lx->curr_lxm[0]    = '\0';
@@ -52,85 +65,286 @@ token_t next_token(lexer_t* lx) {
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 37);
           continue;
+        } else if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 41);
+          continue;
+        } else if (c == '\n') {
+          CALL(lx->dfa, go_to, 58);
+          continue;
+        } else if (c == '%') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 23);
+          continue;
+        } else if (c == '=') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 19);
+          continue;
+        } else if (c == '~') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 34);
+          continue;
+        } else if (c == '_') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 51);
+          continue;
+        } else if (c == ']') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 2);
+          continue;
+        } else if (c == ',') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 3);
+          continue;
+        } else if (c == ';') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 4);
+          continue;
+        } else if (c == ':') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 5);
+          continue;
+        } else if (c == '.') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 6);
+          continue;
+        } else if (c == '(') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 7);
+          continue;
+        } else if (c == ')') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 8);
+          continue;
+        } else if (c == '+') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 9);
+          continue;
+        } else if (c == '-') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 10);
+          continue;
+        } else if (c == '*') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 11);
+          continue;
+        } else if (c == '/') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 12);
+          continue;
+        } else if (c == '#') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 55);
+          continue;
+        } else if (c == '>') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 31);
+          continue;
+        } else if (c == '&') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 13);
+          continue;
+        } else if (c == '@') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 16);
+          continue;
+        } else if (c == '!') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 21);
+          continue;
+        } else {
+          log_error("Unknown character: %c", c);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          continue;
         }
-        //[AKSHAJ] you need to add all the first choices here before going on to
-        // your branches in an else-if fashion, like how I did for the '<'
-
-        fprintf(stderr,
-                "The tokenization process is over! Don't panic if you are "
-                "seeing this, I need to handle this later sorry! You can check "
-                "the output file in the meantime tho : %d",
-                c);
-        return TK_ERROR;
 
       case 1:
         return TK_SQL;
 
       case 2:
+        return TK_SQR;
 
       case 3:
+        return TK_COMMA;
 
       case 4:
+        return TK_SEM;
 
       case 5:
+        return TK_COLON;
 
       case 6:
+        return TK_DOT;
 
       case 7:
+        return TK_OP;
 
       case 8:
+        return TK_CL;
 
       case 9:
+        return TK_PLUS;
 
       case 10:
+        return TK_MINUS;
 
       case 11:
+        return TK_MUL;
 
       case 12:
+        return TK_DIV;
 
       case 13:
-
-      case 14:
-
-      case 15:
-
-      case 16:
-
-      case 17:
-
-      case 18:
-
-      case 19:
-
-      case 20:
-
-      case 21:
-
-      case 22:
-
-      case 23:
-
-      case 24:
-        //[AKSHAJ] First read the next character
         c = CALL_NOARGS(lx->reader, next_char);
-        //[AKSHAJ] This is the first branch
-        if (c == '-') {
-          //[AKSHAJ] These first two lines are always common, because we need to
-          // keep track of the lexeme we're building so far.
-          // You could use lex_len to restrict the sizes too like in TK_FUNID or
-          // whatever the fuck (oop ftw!!!)
+        if (c == '&') {
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
-          //[AKSHAJ] This is how you make the DFA inside the lexer move to
-          // another state
+          CALL(lx->dfa, go_to, 14);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
+
+      case 14:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '&') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 15);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
+
+      case 15:
+        return TK_AND;
+
+      case 16:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '@') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 17);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
+
+      case 17:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '@') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 18);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
+      case 18:
+        return TK_OR;
+
+      case 19:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '=') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 20);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
+
+      case 20:
+        return TK_EQ;
+
+      case 21:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '=') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 22);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
+
+      case 22:
+        return TK_NE;
+
+      case 23:
+        while ((c = CALL_NOARGS(lx->reader, next_char)) != EOF && c != '\n') {
+        }
+
+        if (c == '\n') {
+          CALL(lx->reader, retract, 1);
+        }
+
+        CALL(lx->dfa, go_to, 0);
+        return TK_COMMENT;
+
+      case 24:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '-') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 25);
           continue;
-        } /*[AKSHAJ] then another branch hehe */ else if (c == '=') {
+        } else if (c == '=') {
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 29);
           continue;
-        } /*[AKSHAJ] this is how we handle 'other' */ else {
+        } else {
           CALL(lx->dfa, go_to, 30);
           continue;
         }
@@ -143,10 +357,11 @@ token_t next_token(lexer_t* lx) {
           CALL(lx->dfa, go_to, 26);
           continue;
         } else {
-          // [AKSHAJ] Invalid input, DFA does to implicit trap state
-          lx->curr_lxm[lex_len++] = c;
-          lx->curr_lxm[lex_len]   = '\0';
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -158,52 +373,62 @@ token_t next_token(lexer_t* lx) {
           CALL(lx->dfa, go_to, 27);
           continue;
         } else {
-          // [AKSHAJ] Invalid input, DFA does to implicit trap state
-          lx->curr_lxm[lex_len++] = c;
-          lx->curr_lxm[lex_len]   = '\0';
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
       case 27:
         return TK_ASSIGNOP;
 
-      case 28:
+        // case 28 removed after updating DFA
 
       case 29:
         return TK_LE;
 
       case 30:
-        //[AKSHAJ] See how we took care of retracting case?? (oop ftw!!!)
         CALL(lx->reader, retract, 1);
         return TK_LT;
 
       case 31:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == '=') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 32);
+          continue;
+        } else {
+          CALL(lx->dfa, go_to, 33);
+          continue;
+        }
 
       case 32:
+        return TK_GE;
 
       case 33:
+        CALL(lx->reader, retract, 1);
+        return TK_GT;
 
       case 34:
+        return TK_NOT;
 
       case 35:
         c = CALL_NOARGS(lx->reader, next_char);
         if (isalpha(c)) {
-          // This is our a-z loop
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 35);
           continue;
         } else {
-          // [AKSHAJ] This is our other.
           CALL(lx->dfa, go_to, 36);
           continue;
         }
 
       case 36:
         CALL(lx->reader, retract, 1);
-        // This is the most complex part of the action table, reduced to two
-        // lines thanks to the power of OOP
         symbol_table_entry_t* entry =
             CALL(lx->st, lookup_or_insert, lx->curr_lxm, TK_FIELDID,
                  lx->reader->lnn);
@@ -212,107 +437,285 @@ token_t next_token(lexer_t* lx) {
       case 37:
         c = CALL_NOARGS(lx->reader, next_char);
         if (isalpha(c)) {
-          // This is our a-z loop
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 35);
           continue;
         } else if (c >= '2' && c <= '7') {
-          // [AKSHAJ] This is our 2 - 7.
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 38);
           continue;
         } else {
-          // Trap!
-          lx->curr_lxm[lex_len++] = c;
-          lx->curr_lxm[lex_len]   = '\0';
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
       case 38:
         c = CALL_NOARGS(lx->reader, next_char);
         if (c >= 'b' && c <= 'd') {
-          // This is our b-d loop
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 38);
           continue;
         } else if (c >= '2' && c <= '7') {
-          // [AKSHAJ] This is our 2 - 7.
           lx->curr_lxm[lex_len++] = c;
           lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 40);
           continue;
         } else {
-          // [AKSHAJ] This is our other
-          lx->curr_lxm[lex_len++] = c;
-          lx->curr_lxm[lex_len]   = '\0';
           CALL(lx->dfa, go_to, 39);
           continue;
         }
 
       case 39:
-        // [AKSHAJ] Should be straightforward no?
         CALL(lx->reader, retract, 1);
         if (lex_len <= 20) {
           return TK_ID;
         } else {
-          CALL(lx->dfa, go_to, TK_ERROR);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Lexeme length exceeds allowed limit of 20 %s",
+                    lx->curr_lxm);
           continue;
         }
 
       case 40:
         c = CALL_NOARGS(lx->reader, next_char);
-        // [AKSHAJ] There is only an other here
-        lx->curr_lxm[lex_len++] = c;
-        lx->curr_lxm[lex_len]   = '\0';
-        CALL(lx->dfa, go_to, 39);
-        continue;
+        if (c >= '2' && c <= '7') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 40);
+          continue;
+        } else {
+          CALL(lx->dfa, go_to, 39);
+          continue;
+        }
 
       case 41:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 41);
+          continue;
+        } else if (c == '.') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 43);
+          continue;
+        } else {
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, 42);
+          continue;
+        }
 
       case 42:
+        return TK_NUM;
 
       case 43:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 44);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 44:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 45);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 45:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c == 'E') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 47);
+          continue;
+        } else {
+          CALL(lx->dfa, go_to, 46);
+          continue;
+        }
 
       case 46:
+        CALL(lx->reader, retract, 1);
+        return TK_RNUM;
 
       case 47:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 48);
+          continue;
+        } else if (c == '+' || c == '-') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 50);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 48:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 49);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 49:
+        return TK_RNUM;
 
       case 50:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= '0' && c <= '9') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 48);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 51:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (isalpha(c)) {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 52);
+          continue;
+        } else {
+          /* lx->curr_lxm[lex_len++] = c; */
+          /* lx->curr_lxm[lex_len]   = '\0'; */
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 52:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (isalpha(c)) {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 52);
+          continue;
+        } else if (isdigit(c)) {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 53);
+          continue;
+        } else {
+          CALL(lx->dfa, go_to, 54);
+          continue;
+        }
 
       case 53:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (isdigit(c)) {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 53);
+          continue;
+        } else {
+          CALL(lx->dfa, go_to, 54);
+          continue;
+        }
 
       case 54:
+        CALL(lx->reader, retract, 1);
+        if (lex_len <= 30) {
+          symbol_table_entry_t* entry =
+              CALL(lx->st, lookup_or_insert, lx->curr_lxm, TK_FUNID,
+                   lx->reader->lnn);
+          return entry->token;
+        } else {
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Lexeme exceeds allowed length limit of 30 %s",
+                    lx->curr_lxm);
+          continue;
+        }
 
       case 55:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= 'a' && c <= 'z') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 56);
+          continue;
+        } else {
+          CALL(lx->reader, retract, 1);
+          CALL(lx->dfa, go_to, ERROR_STATE);
+          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          continue;
+        }
 
       case 56:
+        c = CALL_NOARGS(lx->reader, next_char);
+        if (c >= 'a' && c <= 'z') {
+          lx->curr_lxm[lex_len++] = c;
+          lx->curr_lxm[lex_len]   = '\0';
+          CALL(lx->dfa, go_to, 56);
+          continue;
+        } else {
+          CALL(lx->dfa, go_to, 57);
+          continue;
+        }
 
       case 57:
+        CALL(lx->reader, retract, 1);
+        return TK_RUID;
 
       case 58:
-
-      case 59:
+        lx->reader->lnn++;
+        lx->dfa->state_num = 0;
+        continue;
 
       case ERROR_STATE:
-        //[AKSHAJ] The custom ERROR state, that also prints the error
-        fprintf(stderr, "[ERROR]: Line number: %d, lexeme: %s\n",
-                lx->reader->lnn, lx->curr_lxm);
+        fprintf(err_file, "%s\n", ERROR_MSG);
         return TK_ERROR;
 
       default:

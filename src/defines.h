@@ -9,4 +9,7 @@
 #define BUFFER_SIZE 1 << 20
 
 // Lexeme max size
-#define LEXEME_MAX_SIZE 40
+#define LEXEME_MAX_SIZE 500
+
+// Error buffer max size
+#define ERROR_BUF_MAX_SIZE 5192

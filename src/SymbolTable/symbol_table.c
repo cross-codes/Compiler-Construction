@@ -82,7 +82,7 @@ static void pre_load_keywords(symbol_table_t* st) {
   st_lookup_or_insert(st, "return", TK_RETURN, 0);
   st_lookup_or_insert(st, "call", TK_CALL, 0);
   st_lookup_or_insert(st, "record", TK_RECORD, 0);
-  st_lookup_or_insert(st, "endrecrod", TK_ENDRECORD, 0);
+  st_lookup_or_insert(st, "endrecord", TK_ENDRECORD, 0);
   st_lookup_or_insert(st, "else", TK_ELSE, 0);
 }
 
