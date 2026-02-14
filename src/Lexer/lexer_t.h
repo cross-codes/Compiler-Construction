@@ -26,7 +26,7 @@ struct lexer_t {
    *
    * Usage: CALL_NOARGS(lexer, next_token)
    */
-  token_t (*next_token)(lexer_t* lx);
+  token_t (*next_token)(lexer_t* lx, FILE *file);
 };
 
 /*

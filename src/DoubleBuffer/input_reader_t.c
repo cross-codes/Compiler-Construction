@@ -12,22 +12,23 @@ static int load(input_reader_t* ir, int bufIndex) {
   return n;
 }
 
-static char next(input_reader_t* ir) {
-  if (ir->fwd_idx >= ir->buffer_cnt[ir->current_buffer]) {
-    if (ir->buffer_cnt[ir->current_buffer] < BUFFER_SIZE) {
-      return EOF;
+static int next(input_reader_t* ir) {
+    if (ir->fwd_idx >= ir->buffer_cnt[ir->current_buffer]) {
+        if (ir->buffer_cnt[ir->current_buffer] < BUFFER_SIZE) {
+            return EOF;
+        }
+
+        ir->current_buffer = 1 - ir->current_buffer;
+        ir->fwd_idx = 0;
+
+        if (load(ir, ir->current_buffer) == 0) {
+            return EOF;
+        }
     }
 
-    ir->current_buffer = 1 - ir->current_buffer;
-    ir->fwd_idx        = 0;
-
-    int n              = load(ir, ir->current_buffer);
-    if (n == 0)
-      return EOF;
-  }
-
-  return ir->buffer[ir->current_buffer][ir->fwd_idx++];
+    return (unsigned char)ir->buffer[ir->current_buffer][ir->fwd_idx++];
 }
+
 
 static char next_char(input_reader_t* ir) {
   char c;
