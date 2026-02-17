@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,14 +18,18 @@ int main(int argc, char* argv[]) {
     exit(EXIT_FAILURE);
   }
 
-  char input[3];
+  char input[256];
   while (true) {
     memset(input, 0x00, sizeof(input));
 
     printf("Enter choice: ");
     fgets(input, sizeof(input), stdin);
-    int choice = atoi(input);
+    if (!isdigit(input[0])) {
+      printf("Invalid input, try again\n");
+      continue;
+    }
 
+    int choice = atoi(input);
     if (choice == 0) {
       printf("Exiting...\n");
       exit(EXIT_SUCCESS);
@@ -41,6 +46,9 @@ int main(int argc, char* argv[]) {
       input_reader_t* in = new_input_reader(src_file);
       lexer_t* lexer     = new_lexer(in, st, dfa);
       CALL(lexer, dump_tokenized_file, dst_file);
+      fflush(dst_file);
+      fclose(src_file);
+      fclose(dst_file);
 
       CALL_NOARGS(st, call_destructor);
       CALL_NOARGS(in, close);
