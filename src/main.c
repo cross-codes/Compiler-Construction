@@ -7,7 +7,7 @@
 #include "SymbolTable/symbol_table.h"
 
 void unimplemented() {
-  printf("UNIMPLEMENTED\n");
+  fprintf(stderr, "UNIMPLEMENTED\n");
 }
 
 int main(int argc, char* argv[]) {
@@ -17,13 +17,14 @@ int main(int argc, char* argv[]) {
     exit(EXIT_FAILURE);
   }
 
-  char input[2];
-  memset(input, '\0', sizeof(input));
+  char input[3];
   while (true) {
-    memset(input, '\0', sizeof(input));
+    memset(input, 0x00, sizeof(input));
+
     printf("Enter choice: ");
-    scanf(" %c", &input[0]);
+    fgets(input, sizeof(input), stdin);
     int choice = atoi(input);
+
     if (choice == 0) {
       printf("Exiting...\n");
       exit(EXIT_SUCCESS);
