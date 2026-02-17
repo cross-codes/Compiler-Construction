@@ -22,7 +22,7 @@ int main(int argc, char* argv[]) {
   while (true) {
     memset(input, '\0', sizeof(input));
     printf("Enter choice: ");
-    fgets(input, sizeof(input), stdin);
+    scanf(" %c", &input[0]);
     int choice = atoi(input);
     if (choice == 0) {
       printf("Exiting...\n");
