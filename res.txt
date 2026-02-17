@@ -1,5 +1,5 @@
-Line number: 1	 Lexeme: d4cbcd5677	 Token: TK_ID
-Line number: 1	 Lexeme: -	 Token: TK_MINUS
-Line number: 1	 Lexeme: 2.35	 Token: TK_RNUM
-Line number: 1	 Lexeme: +	 Token: TK_PLUS
-Line number: 1	 Lexeme: 34	 Token: TK_NUM
+Line no. 1	 Lexeme d4cbcd5677	 Token TK_ID
+Line no. 1	 Lexeme -	 Token TK_MINUS
+Line no. 1	 Lexeme 2.35	 Token TK_RNUM
+Line no. 1	 Lexeme +	 Token TK_PLUS
+Line no. 1	 Lexeme 34	 Token TK_NUM
