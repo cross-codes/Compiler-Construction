@@ -31,15 +31,17 @@ void log_error(const char* fmt, ...) {
 }
 
 token_t next_token(lexer_t* lx, FILE* err_file) {
+  //printf("2. Entering next_token function!\n");
   int lex_len        = 0;
   lx->dfa->state_num = 0;
   lx->curr_lxm[0]    = '\0';
 
   while (true) {
-    char c;
+    int c;
     switch (lx->dfa->state_num) {
       case 0:
         c = CALL_NOARGS(lx->reader, next_char);
+        //printf("3. Just read character: %c\n", c);
         if (c == EOF)
           return TK_EOF;
 

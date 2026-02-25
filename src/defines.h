@@ -6,7 +6,7 @@
 #define CALL_NOARGS(ptr, method) ((ptr)->method((ptr)))
 
 // Input buffer size
-#define BUFFER_SIZE 1 << 20
+#define BUFFER_SIZE 50
 
 // Lexeme max size
 #define LEXEME_MAX_SIZE 500

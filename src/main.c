@@ -18,16 +18,12 @@ int main(int argc, char* argv[]) {
     exit(EXIT_FAILURE);
   }
 
-  char input[256];
+  char input[2];
+  memset(input, '\0', sizeof(input));
   while (true) {
-    memset(input, 0x00, sizeof(input));
-
+    memset(input, '\0', sizeof(input));
     printf("Enter choice: ");
-    fgets(input, sizeof(input), stdin);
-    if (!isdigit(input[0])) {
-      printf("Invalid input, try again\n");
-      continue;
-    }
+    scanf(" %c", &input[0]);
 
     int choice = atoi(input);
     if (choice == 0) {
@@ -45,6 +41,7 @@ int main(int argc, char* argv[]) {
       dfa_t* dfa         = new_DFA();
       input_reader_t* in = new_input_reader(src_file);
       lexer_t* lexer     = new_lexer(in, st, dfa);
+      //printf("1. Lexer initialized successfully!\n");
       CALL(lexer, dump_tokenized_file, dst_file);
       fflush(dst_file);
       fclose(src_file);

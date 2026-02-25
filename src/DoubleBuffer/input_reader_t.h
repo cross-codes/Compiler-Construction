@@ -9,6 +9,7 @@ struct input_reader_t {
   FILE* src_file;
   char buffer[2][BUFFER_SIZE];
   int buffer_cnt[2];
+  int buffer_status[2]; // 0: needs reload, 1: loaded
   short current_buffer;
   int fwd_idx;
   int lnn;
