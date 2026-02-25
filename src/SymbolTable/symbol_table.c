@@ -3,24 +3,7 @@
 #include <string.h>
 
 #include "symbol_table.h"
-
-// This is the CRC32 hash function for hashing strings
-// Source: https://stackoverflow.com/a/21001712
-uint32_t hash(const char* str) {
-  unsigned int byte, crc, mask;
-  int i = 0, j;
-  crc   = 0xFFFFFFFF;
-  while (str[i] != 0) {
-    byte = str[i];
-    crc  = crc ^ byte;
-    for (j = 7; j >= 0; j--) {
-      mask = -(crc & 1);
-      crc  = (crc >> 1) ^ (0xEDB88320 & mask);
-    }
-    i = i + 1;
-  }
-  return ~crc;
-}
+#include "../Hash/hashing_functor.h"
 
 static symbol_table_entry_t* st_lookup_or_insert(symbol_table_t* st,
                                                  const char* lexeme,

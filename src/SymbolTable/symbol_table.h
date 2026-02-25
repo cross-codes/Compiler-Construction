@@ -15,14 +15,14 @@ struct symbol_table_t {
    *
    * Usage: CALL_NOARGS(st, call_destructor)
    */
-  void (*call_destructor)(symbol_table_t* st);
+  void (*call_destructor)(symbol_table_t* self);
 
   /*
    * Pre-loads the symbol table with al the keywords
    *
    * Usage: CALL_NOARGS(st, pre_load_keywords);
    */
-  void (*pre_load_keywords)(symbol_table_t* st);
+  void (*pre_load_keywords)(symbol_table_t* self);
 
   /*
    * Performs a lookup of the symbol table, and inserts the lexeme with the
@@ -31,7 +31,7 @@ struct symbol_table_t {
    * Usage: CALL(st, lookup_or_insert, <lexeme_name>, <token_name>,
    * <line_number>)
    */
-  symbol_table_entry_t* (*lookup_or_insert)(symbol_table_t* st,
+  symbol_table_entry_t* (*lookup_or_insert)(symbol_table_t* self,
                                             const char* lexeme,
                                             token_t default_type,
                                             int ln_num);
@@ -41,7 +41,7 @@ struct symbol_table_t {
    *
    * Usage: CALL(st, display, stdout)
    */
-  void (*display)(symbol_table_t* st, FILE* out);
+  void (*display)(symbol_table_t* self, FILE* out);
 };
 
 /*

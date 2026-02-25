@@ -1,9 +1,10 @@
 #pragma once
 
+#include <string.h>
 #include "../defines.h"
 
 // X-Macro to designate the equivalent of c++'s std::to_string method to the
-// preprocessor because c sucks
+// preprocessor
 #define TOKEN_LIST(X) \
   X(TK_ASSIGNOP)      \
   X(TK_COMMENT)       \
@@ -63,7 +64,8 @@
   X(TK_GE)            \
   X(TK_NE)            \
   X(TK_ERROR)         \
-  X(TK_EOF)
+  X(TK_EOF)           \
+  X(EPS)
 
 typedef enum {
 #define X(name) name,
@@ -78,3 +80,5 @@ static const char* token_strings[] = {
 };
 
 #define TOKEN_TO_STRING(type) token_strings[type]
+
+token_t str_to_token(const char* str);

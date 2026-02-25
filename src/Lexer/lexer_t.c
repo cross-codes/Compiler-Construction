@@ -14,20 +14,20 @@ void dumpf(lexer_t* lx, FILE* file) {
     if (token == TK_EOF) {
       break;
     } else if (token != TK_ERROR) {
-      fprintf(file, "Line no. %d\t Lexeme %s\t Token %s\n",
-              lx->reader->lnn, lx->curr_lxm, TOKEN_TO_STRING(token));
+      fprintf(file, "Line no. %d\t Lexeme %s\t Token %s\n", lx->reader->lnn,
+              lx->curr_lxm, TOKEN_TO_STRING(token));
     }
   }
 }
 
-void log_error(const char* fmt, ...) {
+void log_error(lexer_t* lx, const char* fmt, ...) {
   char detail_buffer[256];
   va_list args;
   va_start(args, fmt);
   vsnprintf(detail_buffer, sizeof(detail_buffer), fmt, args);
   va_end(args);
 
-  snprintf(ERROR_MSG, sizeof(ERROR_MSG), "[ERROR]: %s", detail_buffer);
+  snprintf(ERROR_MSG, sizeof(ERROR_MSG), "[LEXICAL ERROR, line number %d]: %s", lx->reader->lnn, detail_buffer);
 }
 
 token_t next_token(lexer_t* lx, FILE* err_file) {
@@ -174,7 +174,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           CALL(lx->dfa, go_to, 21);
           continue;
         } else {
-          log_error("Unknown character: %c", c);
+          log_error(lx,"Unknown character: %c", c);
           CALL(lx->dfa, go_to, ERROR_STATE);
           continue;
         }
@@ -226,7 +226,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len++] = c; */
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -242,7 +242,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -261,7 +261,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -277,7 +277,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
       case 18:
@@ -295,7 +295,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -314,7 +314,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -361,7 +361,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -377,7 +377,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -451,7 +451,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -478,7 +478,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           return TK_ID;
         } else {
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Lexeme length exceeds allowed limit of 20 %s",
+          log_error(lx,"Lexeme length exceeds allowed limit of 20 %s",
                     lx->curr_lxm);
           continue;
         }
@@ -528,7 +528,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -544,7 +544,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -581,7 +581,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -597,7 +597,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -616,7 +616,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -632,7 +632,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           /* lx->curr_lxm[lex_len]   = '\0'; */
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -674,7 +674,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
           return entry->token;
         } else {
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Lexeme exceeds allowed length limit of 30 %s",
+          log_error(lx,"Lexeme exceeds allowed length limit of 30 %s",
                     lx->curr_lxm);
           continue;
         }
@@ -689,7 +689,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
         } else {
           CALL(lx->reader, retract, 1);
           CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error("Invalid lexeme: %s", lx->curr_lxm);
+          log_error(lx,"Invalid lexeme: %s", lx->curr_lxm);
           continue;
         }
 
@@ -715,12 +715,44 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
         continue;
 
       case ERROR_STATE:
-        fprintf(err_file, "%s\n", ERROR_MSG);
+        if (err_file != NULL) {
+          fprintf(err_file, "%s\n", ERROR_MSG);
+        }
         return TK_ERROR;
 
       default:
         __builtin_trap();
     }
+  }
+}
+
+lexer_record_t next_record(lexer_t* lx) {
+  token_t token;
+  lexer_record_t record;
+
+  while (true) {
+    token = CALL(lx, next_token, stderr);
+
+    if (token == TK_EOF) {
+      record.lexeme   = strdup("EOF");
+      record.line_num = lx->reader->lnn;
+      record.token    = TK_EOF;
+      return record;
+    }
+
+    if (token == TK_COMMENT) {
+      continue;
+    }
+
+    if (token == TK_ERROR) {
+      continue;
+    }
+
+    record.lexeme   = strdup(lx->curr_lxm);
+    record.line_num = lx->reader->lnn;
+    record.token    = token;
+
+    return record;
   }
 }
 
@@ -733,6 +765,7 @@ lexer_t* new_lexer(input_reader_t* reader, symbol_table_t* st, dfa_t* dfa) {
 
   lexer->dump_tokenized_file = dumpf;
   lexer->next_token          = next_token;
+  lexer->next_record         = next_record;
 
   return lexer;
 }
