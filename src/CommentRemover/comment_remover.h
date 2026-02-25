@@ -3,6 +3,8 @@
 
 #include <stdio.h>
 
+#include "../DoubleBuffer/input_reader_t.h"
+
 /*
  * Removes comment lines from src.
  *
@@ -12,4 +14,4 @@
  *   remove_comments(src_file, dst_file);
  */
 
-extern void remove_comments(FILE* src, FILE* dst);
+extern void remove_comments(input_reader_t* ir, FILE* dst);
