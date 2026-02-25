@@ -6,7 +6,7 @@
 static void expand_rule(parser_t* self,
                         parse_tree_node_t* parent_node,
                         int rule_id,
-                        parse_state_stack_t* stack) {
+                        parse_stack_t* stack) {
   grammar_rule_t* rule = &self->grammar->productions[rule_id];
 
   if (rule->body_length == 1 && rule->body[0].symbol_type == TERMINAL &&
@@ -15,12 +15,12 @@ static void expand_rule(parser_t* self,
     eps_node->symbol            = rule->body[0];
 
     lexer_record_t eps_record;
-    eps_record.token         = EPS;
-    eps_record.lexeme        = strdup("eps");
-    eps_record.line_num      = -1;
-    eps_node->record         = eps_record;
+    eps_record.token        = EPS;
+    eps_record.lexeme       = strdup("eps");
+    eps_record.line_num     = -1;
+    eps_node->record        = eps_record;
 
-    parent_node->first_child = eps_node;
+    parent_node->left_child = eps_node;
 
     return;
   }
@@ -37,9 +37,9 @@ static void expand_rule(parser_t* self,
     children[i]->symbol = rule->body[i];
 
     if (i == 0) {
-      parent_node->first_child = children[i];
+      parent_node->left_child = children[i];
     } else {
-      children[i - 1]->next_sibling = children[i];
+      children[i - 1]->right_sibling = children[i];
     }
   }
 
@@ -55,9 +55,9 @@ static void expand_rule(parser_t* self,
 }
 
 static void panic(parser_t* self,
-                  parse_state_stack_t* stack,
+                  parse_stack_t* stack,
                   lexer_record_t* lookahead) {
-  stack_element_t top_elem = CALL_NOARGS(stack, peek);
+  stack_element_t top_elem = CALL_NOARGS(stack, top);
   int nt_id                = top_elem.symbol.non_terminal;
 
   int prod_num = CALL(self->table, get_rule, nt_id, lookahead->token);
@@ -73,7 +73,7 @@ static void panic(parser_t* self,
     }
 
     *lookahead = CALL_NOARGS(self->lexer, next_record);
-    prod_num = CALL(self->table, get_rule, nt_id, lookahead->token);
+    prod_num   = CALL(self->table, get_rule, nt_id, lookahead->token);
   }
 
   if (prod_num == PARSE_SYN) {
@@ -93,7 +93,7 @@ static void panic(parser_t* self,
 
 static parse_tree_node_t* parser_parse(parser_t* self) {
   parse_tree_node_t* root  = calloc(1, sizeof(parse_tree_node_t));
-  parse_state_stack_t* s   = new_stack();
+  parse_stack_t* s         = new_stack();
 
   lexer_record_t lookahead = CALL_NOARGS(self->lexer, next_record);
 
@@ -115,7 +115,7 @@ static parse_tree_node_t* parser_parse(parser_t* self) {
   self->error_detected = false;
 
   while (!accepted) {
-    stack_element_t t = CALL_NOARGS(s, peek);
+    stack_element_t t = CALL_NOARGS(s, top);
     /* printf("Stack peek: %d\n", t.symbol.terminal); */
 
     if (t.symbol.symbol_type == NON_TERMINAL) {
@@ -166,16 +166,16 @@ static parse_tree_node_t* parser_parse(parser_t* self) {
   return root;
 }
 
-static void print_tree_helper(parser_t* self,
+static void dfs(parser_t* self,
                               parse_tree_node_t* node,
                               parse_tree_node_t* parent,
                               FILE* fp) {
   if (node == NULL)
     return;
 
-  print_tree_helper(self, node->first_child, node, fp);
+  dfs(self, node->left_child, node, fp);
 
-  char lexeme[50]       = "-----";
+  char lexeme[50]       = "NOT A LEXEME";
   char current_node[50] = "";
   int line              = -1;
   char token_name[50]   = " ";
@@ -211,25 +211,25 @@ static void print_tree_helper(parser_t* self,
             self->grammar->nt_dict->reverse_lookup[node->symbol.non_terminal]);
   }
 
-  fprintf(fp, "%-20s %-30s %-8d %-25s %-15s %-30s %-15s %-30s\n", lexeme,
+  fprintf(fp, "%-15s %-15s %-8d %-15s %-10s %-20s %-15s %-20s\n", lexeme,
           current_node, line, token_name, value, parent_node_sym, is_leaf,
           node_symbol);
 
   parse_tree_node_t* sibling =
-      node->first_child ? node->first_child->next_sibling : NULL;
+      node->left_child ? node->left_child->right_sibling : NULL;
   while (sibling != NULL) {
-    print_tree_helper(self, sibling, node, fp);
-    sibling = sibling->next_sibling;
+    dfs(self, sibling, node, fp);
+    sibling = sibling->right_sibling;
   }
 }
 
-static void parser_print_tree(parser_t* self,
+static void inorder_walk(parser_t* self,
                               parse_tree_node_t* root,
                               FILE* fp) {
   fprintf(fp, "%-20s %-30s %-8s %-25s %-15s %-30s %-15s %-30s\n", "lexeme",
           "currentNode", "line", "tokenName", "value", "parentNodeSymbol",
           "isLeaf", "nodeSymbol");
-  print_tree_helper(self, root, NULL, fp);
+  dfs(self, root, NULL, fp);
 }
 
 static void parser_destroy(parser_t* self) {
@@ -245,8 +245,8 @@ parser_t* new_parser(grammar_t* g, parse_table_t* pt, lexer_t* lex) {
   p->last_line_reported = -1;
   p->error_detected     = false;
 
-  p->parse              = parser_parse;
-  p->print_tree         = parser_print_tree;
+  p->parse_grammar      = parser_parse;
+  p->inorder_walk       = inorder_walk;
   p->call_destructor    = parser_destroy;
 
   return p;

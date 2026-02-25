@@ -2,16 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 
-void add(terminal_set_t* set, int idx) {
-  set->contains[idx] = true;
+static void add(terminal_set_t* self, int idx) {
+  self->contains[idx] = true;
 }
 
-void remove(terminal_set_t* set, int idx) {
-  set->contains[idx] = false;
+static void remove(terminal_set_t* self, int idx) {
+  self->contains[idx] = false;
 }
 
-void call_destructor(terminal_set_t* set) {
-  free(set);
+static void call_destructor(terminal_set_t* self) {
+  free(self);
 }
 
 terminal_set_t* new_terminal_set() {

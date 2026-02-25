@@ -3,21 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static uint32_t hash(const char* str) {
-  unsigned int byte, crc, mask;
-  int i = 0, j;
-  crc   = 0xFFFFFFFF;
-  while (str[i] != 0) {
-    byte = str[i];
-    crc  = crc ^ byte;
-    for (j = 7; j >= 0; j--) {
-      mask = -(crc & 1);
-      crc  = (crc >> 1) ^ (0xEDB88320 & mask);
-    }
-    i = i + 1;
-  }
-  return ~crc;
-}
+#include "../Hash/hashing_functor.h"
 
 static int dict_get_or_insert(grammar_dict_t* self, const char* lexeme) {
   uint32_t idx               = hash(lexeme) % GRAMMAR_HASH_SIZE;

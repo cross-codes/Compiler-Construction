@@ -4,9 +4,10 @@
 
 typedef struct symbol_table_entry_t symbol_table_entry_t;
 
+// Abstract representation of an entry in the symbol table
 struct symbol_table_entry_t {
-  char* lexeme;                       // Example: _main
-  token_t token;                      // Example : TK_MAIN
-  int lnn;                            // Line number where first seen
-  struct symbol_table_entry_t* next;  // Hash table collision linked list
+  char* lexeme;                       // The built up lexeme
+  token_t token;                      // The associated token
+  int lnn;                            // The line number
+  struct symbol_table_entry_t* next;  // Hash collision chaining
 };

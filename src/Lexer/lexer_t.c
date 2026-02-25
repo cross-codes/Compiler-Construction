@@ -27,7 +27,7 @@ void log_error(const char* fmt, ...) {
   vsnprintf(detail_buffer, sizeof(detail_buffer), fmt, args);
   va_end(args);
 
-  snprintf(ERROR_MSG, sizeof(ERROR_MSG), "[ERROR]: %s", detail_buffer);
+  snprintf(ERROR_MSG, sizeof(ERROR_MSG), "[LEXICAL ERROR]: %s", detail_buffer);
 }
 
 token_t next_token(lexer_t* lx, FILE* err_file) {

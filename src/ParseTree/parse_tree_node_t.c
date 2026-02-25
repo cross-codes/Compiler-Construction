@@ -8,7 +8,7 @@ parse_tree_node_t* create_non_terminal_node(non_terminal_t nt) {
 
   node->symbol.symbol_type  = NON_TERMINAL;
   node->symbol.non_terminal = nt;
-  node->first_child = node->next_sibling = NULL;
+  node->left_child = node->right_sibling = NULL;
 
   return node;
 }
@@ -21,7 +21,7 @@ parse_tree_node_t* create_terminal_node(lexer_record_t lexer_record) {
   node->symbol.terminal    = lexer_record.token;
   node->record             = lexer_record;
 
-  node->first_child = node->next_sibling = NULL;
+  node->left_child = node->right_sibling = NULL;
 
   return node;
 }
@@ -31,8 +31,8 @@ void free_parse_tree(parse_tree_node_t* root) {
     return;
   }
 
-  free_parse_tree(root->first_child);
-  free_parse_tree(root->next_sibling);
+  free_parse_tree(root->left_child);
+  free_parse_tree(root->right_sibling);
 
   free(root);
 }

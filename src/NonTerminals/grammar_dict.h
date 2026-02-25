@@ -4,8 +4,6 @@
 #include <stdint.h>
 #include "../defines.h"
 
-#define GRAMMAR_HASH_SIZE 256
-
 typedef struct grammar_dict_entry_t grammar_dict_entry_t;
 typedef struct grammar_dict_t grammar_dict_t;
 

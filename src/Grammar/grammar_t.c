@@ -5,24 +5,28 @@
 
 static void grammar_compute_first(grammar_t* self) {
   bool changed;
+
+  // Standard algorithm translated from the slides
   do {
     changed = false;
     for (int i = self->num_rules - 1; i >= 0; i--) {
-      int A           = self->productions[i].non_terminal_symbol;
-      bool canEpsilon = true;
+      grammar_rule_t production = self->productions[i];
 
-      for (size_t j = 0; j < self->productions[i].body_length && canEpsilon;
-           j++) {
-        grammar_symbol_t sym = self->productions[i].body[j];
+      int A                     = production.non_terminal_symbol;
+      bool can_eps              = true;
 
-        if (sym.symbol_type == TERMINAL) {
-          if (!self->first_sets[A]->contains[sym.terminal]) {
-            CALL(self->first_sets[A], add, sym.terminal);
+      for (size_t j = 0; j < production.body_length && can_eps; j++) {
+        grammar_symbol_t symbol = production.body[j];
+
+        if (symbol.symbol_type == TERMINAL) {
+          if (!self->first_sets[A]->contains[symbol.terminal]) {
+            // Add terminal to FIRST(A)
+            CALL(self->first_sets[A], add, symbol.terminal);
             changed = true;
           }
-          canEpsilon = false;
+          can_eps = false;
         } else {
-          int B = sym.non_terminal;
+          int B = symbol.non_terminal;
           for (int t = 0; t < NUM_TERMINALS; t++) {
             if (t != EPS && self->first_sets[B]->contains[t]) {
               if (!self->first_sets[A]->contains[t]) {
@@ -32,12 +36,12 @@ static void grammar_compute_first(grammar_t* self) {
             }
           }
           if (!self->first_sets[B]->contains[EPS]) {
-            canEpsilon = false;
+            can_eps = false;
           }
         }
       }
 
-      if (canEpsilon) {
+      if (can_eps) {
         if (!self->first_sets[A]->contains[EPS]) {
           CALL(self->first_sets[A], add, EPS);
           changed = true;
@@ -49,28 +53,30 @@ static void grammar_compute_first(grammar_t* self) {
 
 static void grammar_compute_follow(grammar_t* self) {
   CALL(self->follow_sets[0], add, TK_EOF);
-
   bool changed;
+
+  // Standard algorithm from the slides
   do {
     changed = false;
     for (int i = 0; i < self->num_rules; i++) {
-      int A = self->productions[i].non_terminal_symbol;
+      grammar_rule_t production = self->productions[i];
+      int A                     = production.non_terminal_symbol;
 
-      for (size_t j = 0; j < self->productions[i].body_length; j++) {
+      for (size_t j = 0; j < production.body_length; j++) {
         grammar_symbol_t sym = self->productions[i].body[j];
 
         if (sym.symbol_type == NON_TERMINAL) {
           int B                             = sym.non_terminal;
-          bool betaEps                      = true;
-          bool temp_contains[NUM_TERMINALS] = {false};
+          bool beta_eps                     = true;
+          bool temp_contains[NUM_TERMINALS] = {
+              0};  // Temporary 'set' instead of reallocation
 
-          for (size_t k = j + 1;
-               k < self->productions[i].body_length && betaEps; k++) {
+          for (size_t k = j + 1; k < production.body_length && beta_eps; k++) {
             grammar_symbol_t next_sym = self->productions[i].body[k];
 
             if (next_sym.symbol_type == TERMINAL) {
               temp_contains[next_sym.terminal] = true;
-              betaEps                          = false;
+              beta_eps                         = false;
             } else {
               int C = next_sym.non_terminal;
               for (int t = 0; t < NUM_TERMINALS; t++) {
@@ -79,7 +85,7 @@ static void grammar_compute_follow(grammar_t* self) {
                 }
               }
               if (!self->first_sets[C]->contains[EPS]) {
-                betaEps = false;
+                beta_eps = false;
               }
             }
           }
@@ -93,7 +99,7 @@ static void grammar_compute_follow(grammar_t* self) {
             }
           }
 
-          if (betaEps) {
+          if (beta_eps) {
             for (int t = 0; t < NUM_TERMINALS; t++) {
               if (self->follow_sets[A]->contains[t]) {
                 if (!self->follow_sets[B]->contains[t]) {
@@ -136,7 +142,7 @@ static void grammar_load_and_compute(grammar_t* self, const char* filepath) {
     self->productions[self->num_rules].non_terminal_symbol =
         CALL(self->nt_dict, lookup, token);
 
-    token           = strtok(NULL, " \t\r\n");  // Skip "===>"
+    token           = strtok(NULL, " \t\r\n");  // ===> skipped
 
     token           = strtok(NULL, " \t\r\n");
     size_t body_idx = 0;
@@ -151,7 +157,7 @@ static void grammar_load_and_compute(grammar_t* self, const char* filepath) {
         self->productions[self->num_rules].body[body_idx].symbol_type =
             TERMINAL;
         self->productions[self->num_rules].body[body_idx].terminal =
-            lookup_token_by_string(token);
+            str_to_token(token);
       }
       body_idx++;
       token = strtok(NULL, " \t\r\n");

@@ -4,7 +4,7 @@
 #include "../defines.h"
 
 // X-Macro to designate the equivalent of c++'s std::to_string method to the
-// preprocessor because c sucks
+// preprocessor
 #define TOKEN_LIST(X) \
   X(TK_ASSIGNOP)      \
   X(TK_COMMENT)       \
@@ -81,4 +81,4 @@ static const char* token_strings[] = {
 
 #define TOKEN_TO_STRING(type) token_strings[type]
 
-token_t lookup_token_by_string(const char* str);
+token_t str_to_token(const char* str);

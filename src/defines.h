@@ -16,11 +16,17 @@
 // Error buffer max size
 #define ERROR_BUF_MAX_SIZE 5192
 
-// Grammar specific. Overshot for memory safety
+// Grammar specific. These are more than expected for memory safety
 #define NUM_TOKENS 60
 #define NUM_TERMINALS 60
 #define NUM_NONTERMINALS 60
 #define NUM_RULES 96
 
+// Max size of the stack implemented as a fixed size array
+#define MAX_STACK_SIZE 2048
+
+// Hash size for hashing terminals and non terminals. Is less than 60 + 60
+#define GRAMMAR_HASH_SIZE 256
+
 // Maximum number of alternatives in a production rule
-#define MAX_PRODUCTION_ALTERNATIVES 10
+#define MAXIMUM_SYMBOLS_PER_RULE 10

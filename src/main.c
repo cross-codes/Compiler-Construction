@@ -6,9 +6,59 @@
 
 #include "Grammar/grammar_t.h"
 #include "Lexer/lexer_t.h"
-#include "Parser/parse_table_t.h"
+#include "ParseTable/parse_table_t.h"
 #include "Parser/parser_t.h"
 #include "SymbolTable/symbol_table.h"
+
+void unimplemented();
+void run_lexical_analysis(char* argv[]);
+void run_parser(char* argv[], grammar_t* grammar, parse_table_t* pt);
+
+int main(int argc, char* argv[]) {
+  if (argc != 3) {
+    printf("Invalid argument passed\n");
+    printf("FORMAT: %s <srcfile> <destfile>", argv[0]);
+    exit(EXIT_FAILURE);
+  }
+
+  grammar_t* grammar = new_grammar();
+  CALL(grammar, load_and_compute, "grammar.txt");
+  parse_table_t* pt = new_parse_table(grammar);
+  CALL(pt, build, pt->sych_list, pt->sych_list_size);
+
+  char input[256];
+  while (true) {
+    memset(input, 0x00, sizeof(input));
+
+    printf("Enter choice: ");
+    fgets(input, sizeof(input), stdin);
+    if (!isdigit(input[0])) {
+      printf("Invalid input, try again\n");
+      continue;
+    }
+
+    int choice = atoi(input);
+    if (choice == 0) {
+      printf("Exiting...\n");
+      break;
+    } else if (choice == 1) {
+      unimplemented();
+    } else if (choice == 2) {
+      run_lexical_analysis(argv);
+    } else if (choice == 3) {
+      run_parser(argv, grammar, pt);
+    } else if (choice == 4) {
+      unimplemented();
+    } else {
+      printf("Invalid input, try again\n");
+    }
+  }
+
+  CALL_NOARGS(pt, call_destructor);
+  CALL_NOARGS(grammar, call_destructor);
+
+  return EXIT_SUCCESS;
+}
 
 void unimplemented() {
   fprintf(stderr, "UNIMPLEMENTED\n");
@@ -46,8 +96,8 @@ void run_parser(char* argv[], grammar_t* grammar, parse_table_t* pt) {
   lexer_t* lexer          = new_lexer(in, st, dfa);
 
   parser_t* parser        = new_parser(grammar, pt, lexer);
-  parse_tree_node_t* root = CALL_NOARGS(parser, parse);
-  CALL(parser, print_tree, root, dst_file);
+  parse_tree_node_t* root = CALL_NOARGS(parser, parse_grammar);
+  CALL(parser, inorder_walk, root, dst_file);
   fflush(dst_file);
 
   CALL_NOARGS(parser, call_destructor);
@@ -55,45 +105,5 @@ void run_parser(char* argv[], grammar_t* grammar, parse_table_t* pt) {
   CALL_NOARGS(in, close);
   fclose(src_file);
   fclose(dst_file);
-}
-
-int main(int argc, char* argv[]) {
-  if (argc != 3) {
-    printf("Invalid argument passed\n");
-    printf("FORMAT: %s <srcfile> <destfile>", argv[0]);
-    exit(EXIT_FAILURE);
-  }
-
-  grammar_t* grammar = new_grammar();
-  CALL(grammar, load_and_compute, "grammar.txt");
-  parse_table_t* pt = new_parse_table(grammar);
-  CALL_NOARGS(pt, build);
-
-  char input[256];
-  while (true) {
-    memset(input, 0x00, sizeof(input));
-
-    printf("Enter choice: ");
-    fgets(input, sizeof(input), stdin);
-    if (!isdigit(input[0])) {
-      printf("Invalid input, try again\n");
-      continue;
-    }
-
-    int choice = atoi(input);
-    if (choice == 0) {
-      printf("Exiting...\n");
-      exit(EXIT_SUCCESS);
-    } else if (choice == 1) {
-      unimplemented();
-    } else if (choice == 2) {
-      run_lexical_analysis(argv);
-    } else if (choice == 3) {
-      run_parser(argv, grammar, pt);
-    } else if (choice == 4) {
-      unimplemented();
-    } else {
-      printf("Invalid input, try again\n");
-    }
-  }
+  printf("Parsing complete. Check output file\n");
 }
