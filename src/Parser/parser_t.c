@@ -28,12 +28,6 @@ static void expand_rule(parser_t* self,
 
   parent_node->num_children = rule->body_length;
 
-  if (rule->body_length > MAXIMUM_SYMBOLS_PER_RULE) {
-    fprintf(stderr, "FATAL: Rule length exceeds MAX_CHILDREN (%d)\n",
-            MAXIMUM_SYMBOLS_PER_RULE);
-    exit(EXIT_FAILURE);
-  }
-
   for (size_t i = 0; i < rule->body_length; i++) {
     parse_tree_node_t* child = calloc(1, sizeof(parse_tree_node_t));
     child->symbol            = rule->body[i];

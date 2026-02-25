@@ -49,11 +49,6 @@ static int dict_lookup(grammar_dict_t* self, const char* lexeme) {
 static void dict_populate_from_file(grammar_dict_t* self,
                                     const char* filepath) {
   FILE* fp = fopen(filepath, "r");
-  if (!fp) {
-    perror("Failed to open grammar file for dictionary population");
-    exit(EXIT_FAILURE);
-  }
-
   char word[128];
   while (fscanf(fp, "%127s", word) == 1) {
     if (word[0] == '<') {
