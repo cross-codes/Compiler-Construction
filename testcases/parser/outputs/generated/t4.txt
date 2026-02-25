@@ -75,7 +75,7 @@ eps                  EPS                            -1       EPS                
 -----                <option_single_constructed>    -1                                                 <SingleOrRecId>                no              <option_single_constructed>   
 -----                <assignmentStmt>               -1                                                 <stmt>                         no              <assignmentStmt>              
 <---                 TK_ASSIGNOP                    10       TK_ASSIGNOP                               <assignmentStmt>               yes                                           
-5000.79              TK_RNUM                        10       TK_RNUM                   5000.79         <var>                          yes                                           
+5000.79              TK_RNUM                        10       TK_RNUM                   5000.790000     <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <arithmeticExpression>         no              <term>                        
@@ -110,7 +110,7 @@ eps                  EPS                            -1       EPS                
 +                    TK_PLUS                        11       TK_PLUS                                   <lowPrecedenceOperators>       yes                                           
 -----                <lowPrecedenceOperators>       -1                                                 <expPrime>                     no              <lowPrecedenceOperators>      
 -----                <expPrime>                     -1                                                 <arithmeticExpression>         no              <expPrime>                    
-2                    TK_NUM                         11       TK_NUM                    2               <var>                          yes                                           
+2                    TK_NUM                         11       TK_NUM                    2.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <expPrime>                     no              <term>                        
@@ -150,7 +150,7 @@ eps                  EPS                            -1       EPS                
 -                    TK_MINUS                       11       TK_MINUS                                  <lowPrecedenceOperators>       yes                                           
 -----                <lowPrecedenceOperators>       -1                                                 <expPrime>                     no              <lowPrecedenceOperators>      
 -----                <expPrime>                     -1                                                 <arithmeticExpression>         no              <expPrime>                    
-5                    TK_NUM                         11       TK_NUM                    5               <var>                          yes                                           
+5                    TK_NUM                         11       TK_NUM                    5.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <expPrime>                     no              <term>                        
@@ -169,7 +169,7 @@ eps                  EPS                            -1       EPS                
 /                    TK_DIV                         11       TK_DIV                                    <highPrecedenceOperators>      yes                                           
 -----                <highPrecedenceOperators>      -1                                                 <termPrime>                    no              <highPrecedenceOperators>     
 -----                <termPrime>                    -1                                                 <term>                         no              <termPrime>                   
-4                    TK_NUM                         11       TK_NUM                    4               <var>                          yes                                           
+4                    TK_NUM                         11       TK_NUM                    4.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <termPrime>                    no              <factor>                      
 eps                  EPS                            -1       EPS                                       <termPrime>                    yes                                           
@@ -203,7 +203,7 @@ eps                  EPS                            -1       EPS                
 -                    TK_MINUS                       12       TK_MINUS                                  <lowPrecedenceOperators>       yes                                           
 -----                <lowPrecedenceOperators>       -1                                                 <expPrime>                     no              <lowPrecedenceOperators>      
 -----                <expPrime>                     -1                                                 <arithmeticExpression>         no              <expPrime>                    
-2.35                 TK_RNUM                        12       TK_RNUM                   2.35            <var>                          yes                                           
+2.35                 TK_RNUM                        12       TK_RNUM                   2.350000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <expPrime>                     no              <term>                        
@@ -218,7 +218,7 @@ eps                  EPS                            -1       EPS                
 -----                <termPrime>                    -1                                                 <term>                         no              <termPrime>                   
 (                    TK_OP                          12       TK_OP                                     <factor>                       yes                                           
 -----                <factor>                       -1                                                 <termPrime>                    no              <factor>                      
-2345                 TK_NUM                         12       TK_NUM                    2345            <var>                          yes                                           
+2345                 TK_NUM                         12       TK_NUM                    2345.000000     <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <arithmeticExpression>         no              <term>                        
@@ -228,14 +228,14 @@ eps                  EPS                            -1       EPS                
 -                    TK_MINUS                       12       TK_MINUS                                  <lowPrecedenceOperators>       yes                                           
 -----                <lowPrecedenceOperators>       -1                                                 <expPrime>                     no              <lowPrecedenceOperators>      
 -----                <expPrime>                     -1                                                 <arithmeticExpression>         no              <expPrime>                    
-234                  TK_NUM                         12       TK_NUM                    234             <var>                          yes                                           
+234                  TK_NUM                         12       TK_NUM                    234.000000      <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <expPrime>                     no              <term>                        
 *                    TK_MUL                         12       TK_MUL                                    <highPrecedenceOperators>      yes                                           
 -----                <highPrecedenceOperators>      -1                                                 <termPrime>                    no              <highPrecedenceOperators>     
 -----                <termPrime>                    -1                                                 <term>                         no              <termPrime>                   
-8                    TK_NUM                         12       TK_NUM                    8               <var>                          yes                                           
+8                    TK_NUM                         12       TK_NUM                    8.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <termPrime>                    no              <factor>                      
 eps                  EPS                            -1       EPS                                       <termPrime>                    yes                                           
@@ -256,7 +256,7 @@ eps                  EPS                            -1       EPS                
 +                    TK_PLUS                        12       TK_PLUS                                   <lowPrecedenceOperators>       yes                                           
 -----                <lowPrecedenceOperators>       -1                                                 <expPrime>                     no              <lowPrecedenceOperators>      
 -----                <expPrime>                     -1                                                 <arithmeticExpression>         no              <expPrime>                    
-5                    TK_NUM                         12       TK_NUM                    5               <var>                          yes                                           
+5                    TK_NUM                         12       TK_NUM                    5.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <expPrime>                     no              <term>                        
@@ -292,7 +292,7 @@ eps                  EPS                            -1       EPS                
 -----                <booleanExpression>            -1                                                 <booleanExpression>            no              <booleanExpression>           
 ==                   TK_EQ                          13       TK_EQ                                     <relationalOp>                 yes                                           
 -----                <relationalOp>                 -1                                                 <booleanExpression>            no              <relationalOp>                
-0                    TK_NUM                         13       TK_NUM                    0               <var>                          yes                                           
+0                    TK_NUM                         13       TK_NUM                    0.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <booleanExpression>            no              <var>                         
 )                    TK_CL                          13       TK_CL                                     <booleanExpression>            yes                                           
 )                    TK_CL                          13       TK_CL                                     <booleanExpression>            yes                                           
@@ -307,7 +307,7 @@ eps                  EPS                            -1       EPS                
 -----                <booleanExpression>            -1                                                 <booleanExpression>            no              <booleanExpression>           
 >                    TK_GT                          13       TK_GT                                     <relationalOp>                 yes                                           
 -----                <relationalOp>                 -1                                                 <booleanExpression>            no              <relationalOp>                
-78.56                TK_RNUM                        13       TK_RNUM                   78.56           <var>                          yes                                           
+78.56                TK_RNUM                        13       TK_RNUM                   78.560000       <var>                          yes                                           
 -----                <var>                          -1                                                 <booleanExpression>            no              <var>                         
 )                    TK_CL                          13       TK_CL                                     <booleanExpression>            yes                                           
 )                    TK_CL                          13       TK_CL                                     <conditionalStmt>              yes                                           
@@ -436,7 +436,7 @@ eps                  EPS                            -1       EPS                
 -----                <option_single_constructed>    -1                                                 <SingleOrRecId>                no              <option_single_constructed>   
 -----                <assignmentStmt>               -1                                                 <stmt>                         no              <assignmentStmt>              
 <---                 TK_ASSIGNOP                    30       TK_ASSIGNOP                               <assignmentStmt>               yes                                           
-1                    TK_NUM                         30       TK_NUM                    1               <var>                          yes                                           
+1                    TK_NUM                         30       TK_NUM                    1.000000        <var>                          yes                                           
 -----                <var>                          -1                                                 <factor>                       no              <var>                         
 -----                <factor>                       -1                                                 <term>                         no              <factor>                      
 -----                <term>                         -1                                                 <arithmeticExpression>         no              <term>                        

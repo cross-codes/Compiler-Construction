@@ -65,7 +65,7 @@ static void panic(parser_t* self,
   if (prod_num == PARSE_ERR) {
     if (self->last_line_reported < lookahead->line_num) {
       fprintf(stdout,
-              "Line Number %d Error: Invalid token %s encountered with value "
+              "[PARSER ERROR, line Number %d]: Invalid token %s encountered with value "
               "%s stack top %s\n",
               lookahead->line_num, TOKEN_TO_STRING(lookahead->token),
               lookahead->lexeme, self->grammar->nt_dict->reverse_lookup[nt_id]);
@@ -80,7 +80,7 @@ static void panic(parser_t* self,
     if (lookahead->token != TK_EOF &&
         self->last_line_reported < lookahead->line_num) {
       fprintf(stdout,
-              "Line Number %d Error: Invalid token %s encountered with value "
+              "[PARSER ERROR, line Number %d]: Invalid token %s encountered with value "
               "%s stack top %s\n",
               lookahead->line_num, TOKEN_TO_STRING(lookahead->token),
               lookahead->lexeme, self->grammar->nt_dict->reverse_lookup[nt_id]);
@@ -144,7 +144,7 @@ static parse_tree_node_t* parser_parse(parser_t* self) {
         if (lookahead.token != TK_EOF &&
             self->last_line_reported < lookahead.line_num) {
           fprintf(stdout,
-                  "Line Number %d Error: The token %s for lexeme %s does not "
+                  "[PARSER ERROR, line Number: %d] The token %s for lexeme %s does not "
                   "match the expected token %s\n",
                   lookahead.line_num, TOKEN_TO_STRING(lookahead.token),
                   lookahead.lexeme, TOKEN_TO_STRING(t.symbol.terminal));
