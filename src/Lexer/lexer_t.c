@@ -14,8 +14,8 @@ void dumpf(lexer_t* lx, FILE* file) {
     if (token == TK_EOF) {
       break;
     } else if (token != TK_ERROR) {
-      fprintf(file, "Line no. %d\t Lexeme %s\t Token %s\n",
-              lx->reader->lnn, lx->curr_lxm, TOKEN_TO_STRING(token));
+      fprintf(file, "Line no. %d\t Lexeme %s\t Token %s\n", lx->reader->lnn,
+              lx->curr_lxm, TOKEN_TO_STRING(token));
     }
   }
 }
@@ -715,12 +715,44 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
         continue;
 
       case ERROR_STATE:
-        fprintf(err_file, "%s\n", ERROR_MSG);
+        if (err_file != NULL) {
+          fprintf(err_file, "%s\n", ERROR_MSG);
+        }
         return TK_ERROR;
 
       default:
         __builtin_trap();
     }
+  }
+}
+
+lexer_record_t next_record(lexer_t* lx) {
+  token_t token;
+  lexer_record_t record;
+
+  while (true) {
+    token = CALL(lx, next_token, stderr);
+
+    if (token == TK_EOF) {
+      record.lexeme   = strdup("EOF");
+      record.line_num = lx->reader->lnn;
+      record.token    = TK_EOF;
+      return record;
+    }
+
+    if (token == TK_COMMENT) {
+      continue;
+    }
+
+    if (token == TK_ERROR) {
+      continue;
+    }
+
+    record.lexeme   = strdup(lx->curr_lxm);
+    record.line_num = lx->reader->lnn;
+    record.token    = token;
+
+    return record;
   }
 }
 
@@ -733,6 +765,7 @@ lexer_t* new_lexer(input_reader_t* reader, symbol_table_t* st, dfa_t* dfa) {
 
   lexer->dump_tokenized_file = dumpf;
   lexer->next_token          = next_token;
+  lexer->next_record         = next_record;
 
   return lexer;
 }

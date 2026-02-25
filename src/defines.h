@@ -1,3 +1,5 @@
+#pragma once
+
 // Maximum number of rows in symbol table
 #define SYMBOL_TABLE_MAX_SIZE 2048
 
@@ -13,3 +15,12 @@
 
 // Error buffer max size
 #define ERROR_BUF_MAX_SIZE 5192
+
+// Grammar specific. Overshot for memory safety
+#define NUM_TOKENS 60
+#define NUM_TERMINALS 60
+#define NUM_NONTERMINALS 60
+#define NUM_RULES 96
+
+// Maximum number of alternatives in a production rule
+#define MAX_PRODUCTION_ALTERNATIVES 10
