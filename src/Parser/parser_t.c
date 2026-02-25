@@ -15,43 +15,38 @@ static void expand_rule(parser_t* self,
     eps_node->symbol            = rule->body[0];
 
     lexer_record_t eps_record;
-    eps_record.token        = EPS;
-    eps_record.lexeme       = strdup("eps");
-    eps_record.line_num     = -1;
-    eps_node->record        = eps_record;
+    eps_record.token          = EPS;
+    eps_record.lexeme         = strdup("eps");
+    eps_record.line_num       = -1;
+    eps_node->record          = eps_record;
 
-    parent_node->left_child = eps_node;
+    parent_node->children[0]  = eps_node;
+    parent_node->num_children = 1;
 
     return;
   }
 
-  // 2. Standard Rule Expansion
-  parse_tree_node_t** children = NULL;
-  if (rule->body_length > 0) {
-    children = calloc(rule->body_length, sizeof(parse_tree_node_t*));
+  parent_node->num_children = rule->body_length;
+
+  if (rule->body_length > MAXIMUM_SYMBOLS_PER_RULE) {
+    fprintf(stderr, "FATAL: Rule length exceeds MAX_CHILDREN (%d)\n",
+            MAXIMUM_SYMBOLS_PER_RULE);
+    exit(EXIT_FAILURE);
   }
 
-  // Create children nodes
   for (size_t i = 0; i < rule->body_length; i++) {
-    children[i]         = calloc(1, sizeof(parse_tree_node_t));
-    children[i]->symbol = rule->body[i];
+    parse_tree_node_t* child = calloc(1, sizeof(parse_tree_node_t));
+    child->symbol            = rule->body[i];
 
-    if (i == 0) {
-      parent_node->left_child = children[i];
-    } else {
-      children[i - 1]->right_sibling = children[i];
-    }
+    parent_node->children[i] = child;
   }
 
-  // Push to stack in reverse order
   for (int i = rule->body_length - 1; i >= 0; i--) {
     stack_element_t elem;
     elem.symbol    = rule->body[i];
-    elem.tree_node = children[i];
+    elem.tree_node = parent_node->children[i];
     CALL(stack, push, elem);
   }
-
-  free(children);
 }
 
 static void panic(parser_t* self,
@@ -65,7 +60,8 @@ static void panic(parser_t* self,
   if (prod_num == PARSE_ERR) {
     if (self->last_line_reported < lookahead->line_num) {
       fprintf(stdout,
-              "[PARSER ERROR, line Number %d]: Invalid token %s encountered with value "
+              "[PARSER ERROR, line Number %d]: Invalid token %s encountered "
+              "with value "
               "%s stack top %s\n",
               lookahead->line_num, TOKEN_TO_STRING(lookahead->token),
               lookahead->lexeme, self->grammar->nt_dict->reverse_lookup[nt_id]);
@@ -80,7 +76,8 @@ static void panic(parser_t* self,
     if (lookahead->token != TK_EOF &&
         self->last_line_reported < lookahead->line_num) {
       fprintf(stdout,
-              "[PARSER ERROR, line Number %d]: Invalid token %s encountered with value "
+              "[PARSER ERROR, line Number %d]: Invalid token %s encountered "
+              "with value "
               "%s stack top %s\n",
               lookahead->line_num, TOKEN_TO_STRING(lookahead->token),
               lookahead->lexeme, self->grammar->nt_dict->reverse_lookup[nt_id]);
@@ -144,7 +141,8 @@ static parse_tree_node_t* parser_parse(parser_t* self) {
         if (lookahead.token != TK_EOF &&
             self->last_line_reported < lookahead.line_num) {
           fprintf(stdout,
-                  "[PARSER ERROR, line Number: %d] The token %s for lexeme %s does not "
+                  "[PARSER ERROR, line Number: %d] The token %s for lexeme %s "
+                  "does not "
                   "match the expected token %s\n",
                   lookahead.line_num, TOKEN_TO_STRING(lookahead.token),
                   lookahead.lexeme, TOKEN_TO_STRING(t.symbol.terminal));
@@ -167,22 +165,25 @@ static parse_tree_node_t* parser_parse(parser_t* self) {
 }
 
 static void dfs(parser_t* self,
-                              parse_tree_node_t* node,
-                              parse_tree_node_t* parent,
-                              FILE* fp) {
+                parse_tree_node_t* node,
+                parse_tree_node_t* parent,
+                FILE* fp,
+                bool* is_first) {
   if (node == NULL)
     return;
 
-  dfs(self, node->left_child, node, fp);
+  if (node->num_children > 0) {
+    dfs(self, node->children[0], node, fp, is_first);
+  }
 
-  char lexeme[50]       = "NOT A LEXEME";
+  char lexeme[50]       = "N/A";
   char current_node[50] = "";
   int line              = -1;
-  char token_name[50]   = " ";
-  char value[50]        = " ";
+  char token_name[50]   = "N/A";
+  char value[50]        = "N/A";
   char parent_node_sym[50];
   char is_leaf[10]     = "no";
-  char node_symbol[50] = " ";
+  char node_symbol[50] = "N/A";
 
   if (parent == NULL) {
     sprintf(parent_node_sym, "ROOT");
@@ -211,25 +212,29 @@ static void dfs(parser_t* self,
             self->grammar->nt_dict->reverse_lookup[node->symbol.non_terminal]);
   }
 
-  fprintf(fp, "%-15s %-15s %-8d %-15s %-10s %-20s %-15s %-20s\n", lexeme,
-          current_node, line, token_name, value, parent_node_sym, is_leaf,
-          node_symbol);
+  if (!(*is_first)) {
+    fprintf(fp, "          |\n");
+    fprintf(fp, "          V\n");
+  }
+  *is_first = false;
 
-  parse_tree_node_t* sibling =
-      node->left_child ? node->left_child->right_sibling : NULL;
-  while (sibling != NULL) {
-    dfs(self, sibling, node, fp);
-    sibling = sibling->right_sibling;
+  fprintf(fp, "{ %s, %s, %s, %s, %d, %s, %s }\n", current_node, lexeme,
+          token_name, node_symbol, line, parent_node_sym, is_leaf);
+
+  for (int i = 1; i < node->num_children; i++) {
+    dfs(self, node->children[i], node, fp, is_first);
   }
 }
 
-static void inorder_walk(parser_t* self,
-                              parse_tree_node_t* root,
-                              FILE* fp) {
-  fprintf(fp, "%-20s %-30s %-8s %-25s %-15s %-30s %-15s %-30s\n", "lexeme",
-          "currentNode", "line", "tokenName", "value", "parentNodeSymbol",
-          "isLeaf", "nodeSymbol");
-  dfs(self, root, NULL, fp);
+static void inorder_walk(parser_t* self, parse_tree_node_t* root, FILE* fp) {
+  fprintf(fp,
+          "{ current_node, lexeme, token_name, node_symbol, line, "
+          "parent_node_symbol, is_leaf? }\n");
+  fprintf(fp, "          |\n");
+  fprintf(fp, "          V\n");
+
+  bool is_first = true;
+  dfs(self, root, NULL, fp, &is_first);
 }
 
 static void parser_destroy(parser_t* self) {

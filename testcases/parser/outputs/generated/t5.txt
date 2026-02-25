@@ -1,683 +1,2047 @@
-lexeme               currentNode                    line     tokenName                 value           parentNodeSymbol               isLeaf          nodeSymbol                    
-_unionfunction  TK_FUNID        4        TK_FUNID                   <function>           yes                                 
-NOT A LEXEME    <function>      -1                                  <otherFunctions>     no              <function>          
-input           TK_INPUT        4        TK_INPUT                   <input_par>          yes                                 
-NOT A LEXEME    <input_par>     -1                                  <function>           no              <input_par>         
-parameter       TK_PARAMETER    4        TK_PARAMETER               <input_par>          yes                                 
-list            TK_LIST         4        TK_LIST                    <input_par>          yes                                 
-[               TK_SQL          4        TK_SQL                     <input_par>          yes                                 
-record          TK_RECORD       4        TK_RECORD                  <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-#two            TK_RUID         4        TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <dataType>      -1                                  <parameter_list>     no              <dataType>          
-NOT A LEXEME    <parameter_list> -1                                  <input_par>          no              <parameter_list>    
-d5cc34          TK_ID           4        TK_ID                      <parameter_list>     yes                                 
-,               TK_COMMA        4        TK_COMMA                   <remaining_list>     yes                                 
-NOT A LEXEME    <remaining_list> -1                                  <parameter_list>     no              <remaining_list>    
-#point          TK_RUID         4        TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-NOT A LEXEME    <dataType>      -1                                  <parameter_list>     no              <dataType>          
-NOT A LEXEME    <parameter_list> -1                                  <remaining_list>     no              <parameter_list>    
-b5c6            TK_ID           4        TK_ID                      <parameter_list>     yes                                 
-eps             EPS             -1       EPS                        <remaining_list>     yes                                 
-NOT A LEXEME    <remaining_list> -1                                  <parameter_list>     no              <remaining_list>    
-]               TK_SQR          4        TK_SQR                     <input_par>          yes                                 
-output          TK_OUTPUT       5        TK_OUTPUT                  <output_par>         yes                                 
-NOT A LEXEME    <output_par>    -1                                  <function>           no              <output_par>        
-parameter       TK_PARAMETER    5        TK_PARAMETER               <output_par>         yes                                 
-list            TK_LIST         5        TK_LIST                    <output_par>         yes                                 
-[               TK_SQL          5        TK_SQL                     <output_par>         yes                                 
-real            TK_REAL         5        TK_REAL                    <primitiveDatatype>  yes                                 
-NOT A LEXEME    <primitiveDatatype> -1                                  <dataType>           no              <primitiveDatatype> 
-NOT A LEXEME    <dataType>      -1                                  <parameter_list>     no              <dataType>          
-NOT A LEXEME    <parameter_list> -1                                  <output_par>         no              <parameter_list>    
-d3              TK_ID           5        TK_ID                      <parameter_list>     yes                                 
-eps             EPS             -1       EPS                        <remaining_list>     yes                                 
-NOT A LEXEME    <remaining_list> -1                                  <parameter_list>     no              <remaining_list>    
-]               TK_SQR          5        TK_SQR                     <output_par>         yes                                 
-;               TK_SEM          5        TK_SEM                     <function>           yes                                 
-record          TK_RECORD       7        TK_RECORD                  <typeDefinition>     yes                                 
-NOT A LEXEME    <typeDefinition> -1                                  <actualOrRedefined>  no              <typeDefinition>    
-#two            TK_RUID         7        TK_RUID                    <typeDefinition>     yes                                 
-type            TK_TYPE         8        TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#point          TK_RUID         8        TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        8        TK_COLON                   <fieldDefinition>    yes                                 
-beginpoint      TK_FIELDID      8        TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          8        TK_SEM                     <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinitions> -1                                  <typeDefinition>     no              <fieldDefinitions>  
-type            TK_TYPE         9        TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#point          TK_RUID         9        TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        9        TK_COLON                   <fieldDefinition>    yes                                 
-endpoint        TK_FIELDID      9        TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          9        TK_SEM                     <fieldDefinition>    yes                                 
-eps             EPS             -1       EPS                        <moreFields>         yes                                 
-NOT A LEXEME    <moreFields>    -1                                  <fieldDefinitions>   no              <moreFields>        
-endrecord       TK_ENDRECORD    10       TK_ENDRECORD               <typeDefinition>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <stmts>              no              <typeDefinitions>   
-eps             EPS             -1       EPS                        <typeDefinitions>    yes                                 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-NOT A LEXEME    <stmts>         -1                                  <function>           no              <stmts>             
-type            TK_TYPE         13       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-record          TK_RECORD       13       TK_RECORD                  <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-#two            TK_RUID         13       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        13       TK_COLON                   <declaration>        yes                                 
-b5b567          TK_ID           13       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          13       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <stmts>              no              <declarations>      
-type            TK_TYPE         14       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-record          TK_RECORD       14       TK_RECORD                  <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-#one            TK_RUID         14       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        14       TK_COLON                   <declaration>        yes                                 
-b3              TK_ID           14       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          14       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-type            TK_TYPE         15       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-#point          TK_RUID         15       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        15       TK_COLON                   <declaration>        yes                                 
-d5              TK_ID           15       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          15       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-eps             EPS             -1       EPS                        <declarations>       yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-b5b567          TK_ID           16       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     16       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-c6              TK_ID           16       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-*               TK_MUL          16       TK_MUL                     <highPrecedenceOperators> yes                                 
-NOT A LEXEME    <highPrecedenceOperators> -1                                  <termPrime>          no              <highPrecedenceOperators>
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-2               TK_NUM          16       TK_NUM          2          <var>                yes                                 
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <termPrime>          no              <factor>            
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <termPrime>          no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-;               TK_SEM          16       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <stmts>              no              <otherStmts>        
-b3              TK_ID           17       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     17       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-c6              TK_ID           17       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
--               TK_MINUS        17       TK_MINUS                   <lowPrecedenceOperators> yes                                 
-NOT A LEXEME    <lowPrecedenceOperators> -1                                  <expPrime>           no              <lowPrecedenceOperators>
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-c3              TK_ID           17       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <expPrime>           no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <expPrime>           no              <expPrime>          
-;               TK_SEM          17       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-while           TK_WHILE        18       TK_WHILE                   <iterativeStmt>      yes                                 
-NOT A LEXEME    <iterativeStmt> -1                                  <stmt>               no              <iterativeStmt>     
-(               TK_OP           18       TK_OP                      <iterativeStmt>      yes                                 
-b5b567          TK_ID           18       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <booleanExpression>  no              <var>               
-NOT A LEXEME    <booleanExpression> -1                                  <iterativeStmt>      no              <booleanExpression> 
-<=              TK_LE           18       TK_LE                      <relationalOp>       yes                                 
-NOT A LEXEME    <relationalOp>  -1                                  <booleanExpression>  no              <relationalOp>      
-d5cc34          TK_ID           18       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <booleanExpression>  no              <var>               
-)               TK_CL           18       TK_CL                      <iterativeStmt>      yes                                 
-read            TK_READ         19       TK_READ                    <ioStmt>             yes                                 
-NOT A LEXEME    <ioStmt>        -1                                  <stmt>               no              <ioStmt>            
-(               TK_OP           19       TK_OP                      <ioStmt>             yes                                 
-c3bd            TK_ID           19       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <ioStmt>             no              <var>               
-)               TK_CL           19       TK_CL                      <ioStmt>             yes                                 
-;               TK_SEM          19       TK_SEM                     <ioStmt>             yes                                 
-NOT A LEXEME    <stmt>          -1                                  <iterativeStmt>      no              <stmt>              
-d3              TK_ID           20       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     20       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-d3              TK_ID           20       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
-+               TK_PLUS         20       TK_PLUS                    <lowPrecedenceOperators> yes                                 
-NOT A LEXEME    <lowPrecedenceOperators> -1                                  <expPrime>           no              <lowPrecedenceOperators>
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-c3bd            TK_ID           20       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <expPrime>           no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <expPrime>           no              <expPrime>          
-;               TK_SEM          20       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <iterativeStmt>      no              <otherStmts>        
-b5b567          TK_ID           21       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     21       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-b5b567          TK_ID           21       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
-+               TK_PLUS         21       TK_PLUS                    <lowPrecedenceOperators> yes                                 
-NOT A LEXEME    <lowPrecedenceOperators> -1                                  <expPrime>           no              <lowPrecedenceOperators>
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-1               TK_NUM          21       TK_NUM          1          <var>                yes                                 
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <expPrime>           no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <expPrime>           no              <expPrime>          
-;               TK_SEM          21       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-eps             EPS             -1       EPS                        <otherStmts>         yes                                 
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-endwhile        TK_ENDWHILE     22       TK_ENDWHILE                <iterativeStmt>      yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-eps             EPS             -1       EPS                        <otherStmts>         yes                                 
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-return          TK_RETURN       23       TK_RETURN                  <returnStmt>         yes                                 
-NOT A LEXEME    <returnStmt>    -1                                  <stmts>              no              <returnStmt>        
-[               TK_SQL          23       TK_SQL                     <optionalReturn>     yes                                 
-NOT A LEXEME    <optionalReturn> -1                                  <returnStmt>         no              <optionalReturn>    
-d3              TK_ID           23       TK_ID                      <idList>             yes                                 
-NOT A LEXEME    <idList>        -1                                  <optionalReturn>     no              <idList>            
-eps             EPS             -1       EPS                        <more_ids>           yes                                 
-NOT A LEXEME    <more_ids>      -1                                  <idList>             no              <more_ids>          
-]               TK_SQR          23       TK_SQR                     <optionalReturn>     yes                                 
-;               TK_SEM          23       TK_SEM                     <returnStmt>         yes                                 
-end             TK_END          24       TK_END                     <function>           yes                                 
-NOT A LEXEME    <otherFunctions> -1                                  <program>            no              <otherFunctions>    
-eps             EPS             -1       EPS                        <otherFunctions>     yes                                 
-NOT A LEXEME    <otherFunctions> -1                                  <otherFunctions>     no              <otherFunctions>    
-NOT A LEXEME    <program>       -1                                  ROOT                 no              <program>           
-_main           TK_MAIN         27       TK_MAIN                    <mainFunction>       yes                                 
-NOT A LEXEME    <mainFunction>  -1                                  <program>            no              <mainFunction>      
-record          TK_RECORD       28       TK_RECORD                  <typeDefinition>     yes                                 
-NOT A LEXEME    <typeDefinition> -1                                  <actualOrRedefined>  no              <typeDefinition>    
-#one            TK_RUID         28       TK_RUID                    <typeDefinition>     yes                                 
-type            TK_TYPE         29       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-real            TK_REAL         29       TK_REAL                    <primitiveDatatype>  yes                                 
-NOT A LEXEME    <primitiveDatatype> -1                                  <fieldtype>          no              <primitiveDatatype> 
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        29       TK_COLON                   <fieldDefinition>    yes                                 
-x               TK_FIELDID      29       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          29       TK_SEM                     <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinitions> -1                                  <typeDefinition>     no              <fieldDefinitions>  
-type            TK_TYPE         30       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-real            TK_REAL         30       TK_REAL                    <primitiveDatatype>  yes                                 
-NOT A LEXEME    <primitiveDatatype> -1                                  <fieldtype>          no              <primitiveDatatype> 
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        30       TK_COLON                   <fieldDefinition>    yes                                 
-y               TK_FIELDID      30       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          30       TK_SEM                     <fieldDefinition>    yes                                 
-eps             EPS             -1       EPS                        <moreFields>         yes                                 
-NOT A LEXEME    <moreFields>    -1                                  <fieldDefinitions>   no              <moreFields>        
-endrecord       TK_ENDRECORD    31       TK_ENDRECORD               <typeDefinition>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <stmts>              no              <typeDefinitions>   
-definetype      TK_DEFINETYPE   32       TK_DEFINETYPE              <definetypestmt>     yes                                 
-NOT A LEXEME    <definetypestmt> -1                                  <actualOrRedefined>  no              <definetypestmt>    
-record          TK_RECORD       32       TK_RECORD                  <A>                  yes                                 
-NOT A LEXEME    <A>             -1                                  <definetypestmt>     no              <A>                 
-#one            TK_RUID         32       TK_RUID                    <definetypestmt>     yes                                 
-as              TK_AS           32       TK_AS                      <definetypestmt>     yes                                 
-#point          TK_RUID         32       TK_RUID                    <definetypestmt>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-definetype      TK_DEFINETYPE   33       TK_DEFINETYPE              <definetypestmt>     yes                                 
-NOT A LEXEME    <definetypestmt> -1                                  <actualOrRedefined>  no              <definetypestmt>    
-record          TK_RECORD       33       TK_RECORD                  <A>                  yes                                 
-NOT A LEXEME    <A>             -1                                  <definetypestmt>     no              <A>                 
-#two            TK_RUID         33       TK_RUID                    <definetypestmt>     yes                                 
-as              TK_AS           33       TK_AS                      <definetypestmt>     yes                                 
-#line           TK_RUID         33       TK_RUID                    <definetypestmt>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-union           TK_UNION        34       TK_UNION                   <typeDefinition>     yes                                 
-NOT A LEXEME    <typeDefinition> -1                                  <actualOrRedefined>  no              <typeDefinition>    
-#four           TK_RUID         34       TK_RUID                    <typeDefinition>     yes                                 
-type            TK_TYPE         35       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#line           TK_RUID         35       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        35       TK_COLON                   <fieldDefinition>    yes                                 
-ln              TK_FIELDID      35       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          35       TK_SEM                     <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinitions> -1                                  <typeDefinition>     no              <fieldDefinitions>  
-type            TK_TYPE         36       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#point          TK_RUID         36       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        36       TK_COLON                   <fieldDefinition>    yes                                 
-pt              TK_FIELDID      36       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          36       TK_SEM                     <fieldDefinition>    yes                                 
-type            TK_TYPE         37       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <moreFields>         no              <fieldDefinition>   
-#traingle       TK_RUID         37       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        37       TK_COLON                   <fieldDefinition>    yes                                 
-tr              TK_FIELDID      37       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          37       TK_SEM                     <fieldDefinition>    yes                                 
-NOT A LEXEME    <moreFields>    -1                                  <fieldDefinitions>   no              <moreFields>        
-eps             EPS             -1       EPS                        <moreFields>         yes                                 
-NOT A LEXEME    <moreFields>    -1                                  <moreFields>         no              <moreFields>        
-endunion        TK_ENDUNION     38       TK_ENDUNION                <typeDefinition>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-definetype      TK_DEFINETYPE   39       TK_DEFINETYPE              <definetypestmt>     yes                                 
-NOT A LEXEME    <definetypestmt> -1                                  <actualOrRedefined>  no              <definetypestmt>    
-record          TK_RECORD       39       TK_RECORD                  <A>                  yes                                 
-NOT A LEXEME    <A>             -1                                  <definetypestmt>     no              <A>                 
-#three          TK_RUID         39       TK_RUID                    <definetypestmt>     yes                                 
-as              TK_AS           39       TK_AS                      <definetypestmt>     yes                                 
-#triangle       TK_RUID         39       TK_RUID                    <definetypestmt>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-record          TK_RECORD       40       TK_RECORD                  <typeDefinition>     yes                                 
-NOT A LEXEME    <typeDefinition> -1                                  <actualOrRedefined>  no              <typeDefinition>    
-#three          TK_RUID         40       TK_RUID                    <typeDefinition>     yes                                 
-type            TK_TYPE         41       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#line           TK_RUID         41       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        41       TK_COLON                   <fieldDefinition>    yes                                 
-base            TK_FIELDID      41       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          41       TK_SEM                     <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinitions> -1                                  <typeDefinition>     no              <fieldDefinitions>  
-type            TK_TYPE         42       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#line           TK_RUID         42       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        42       TK_COLON                   <fieldDefinition>    yes                                 
-height          TK_FIELDID      42       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          42       TK_SEM                     <fieldDefinition>    yes                                 
-eps             EPS             -1       EPS                        <moreFields>         yes                                 
-NOT A LEXEME    <moreFields>    -1                                  <fieldDefinitions>   no              <moreFields>        
-endrecord       TK_ENDRECORD    43       TK_ENDRECORD               <typeDefinition>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-definetype      TK_DEFINETYPE   44       TK_DEFINETYPE              <definetypestmt>     yes                                 
-NOT A LEXEME    <definetypestmt> -1                                  <actualOrRedefined>  no              <definetypestmt>    
-union           TK_UNION        44       TK_UNION                   <A>                  yes                                 
-NOT A LEXEME    <A>             -1                                  <definetypestmt>     no              <A>                 
-#four           TK_RUID         44       TK_RUID                    <definetypestmt>     yes                                 
-as              TK_AS           44       TK_AS                      <definetypestmt>     yes                                 
-#shape          TK_RUID         44       TK_RUID                    <definetypestmt>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-record          TK_RECORD       45       TK_RECORD                  <typeDefinition>     yes                                 
-NOT A LEXEME    <typeDefinition> -1                                  <actualOrRedefined>  no              <typeDefinition>    
-#variantrecord  TK_RUID         45       TK_RUID                    <typeDefinition>     yes                                 
-type            TK_TYPE         46       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-int             TK_INT          46       TK_INT                     <primitiveDatatype>  yes                                 
-NOT A LEXEME    <primitiveDatatype> -1                                  <fieldtype>          no              <primitiveDatatype> 
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        46       TK_COLON                   <fieldDefinition>    yes                                 
-tag             TK_FIELDID      46       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          46       TK_SEM                     <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinitions> -1                                  <typeDefinition>     no              <fieldDefinitions>  
-type            TK_TYPE         47       TK_TYPE                    <fieldDefinition>    yes                                 
-NOT A LEXEME    <fieldDefinition> -1                                  <fieldDefinitions>   no              <fieldDefinition>   
-#shape          TK_RUID         47       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <fieldtype>          no              <constructedDatatype>
-NOT A LEXEME    <fieldtype>     -1                                  <fieldDefinition>    no              <fieldtype>         
-:               TK_COLON        47       TK_COLON                   <fieldDefinition>    yes                                 
-s               TK_FIELDID      47       TK_FIELDID                 <fieldDefinition>    yes                                 
-;               TK_SEM          47       TK_SEM                     <fieldDefinition>    yes                                 
-eps             EPS             -1       EPS                        <moreFields>         yes                                 
-NOT A LEXEME    <moreFields>    -1                                  <fieldDefinitions>   no              <moreFields>        
-endrecord       TK_ENDRECORD    48       TK_ENDRECORD               <typeDefinition>     yes                                 
-NOT A LEXEME    <actualOrRedefined> -1                                  <typeDefinitions>    no              <actualOrRedefined> 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-eps             EPS             -1       EPS                        <typeDefinitions>    yes                                 
-NOT A LEXEME    <typeDefinitions> -1                                  <typeDefinitions>    no              <typeDefinitions>   
-NOT A LEXEME    <stmts>         -1                                  <mainFunction>       no              <stmts>             
-type            TK_TYPE         50       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-record          TK_RECORD       50       TK_RECORD                  <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-#variantrecord  TK_RUID         50       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        50       TK_COLON                   <declaration>        yes                                 
-d4              TK_ID           50       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          50       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <stmts>              no              <declarations>      
-type            TK_TYPE         51       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-int             TK_INT          51       TK_INT                     <primitiveDatatype>  yes                                 
-NOT A LEXEME    <primitiveDatatype> -1                                  <dataType>           no              <primitiveDatatype> 
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        51       TK_COLON                   <declaration>        yes                                 
-b5              TK_ID           51       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          51       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-type            TK_TYPE         52       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-int             TK_INT          52       TK_INT                     <primitiveDatatype>  yes                                 
-NOT A LEXEME    <primitiveDatatype> -1                                  <dataType>           no              <primitiveDatatype> 
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        52       TK_COLON                   <declaration>        yes                                 
-d5cb34567       TK_ID           52       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          52       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-type            TK_TYPE         53       TK_TYPE                    <declaration>        yes                                 
-NOT A LEXEME    <declaration>   -1                                  <declarations>       no              <declaration>       
-record          TK_RECORD       53       TK_RECORD                  <constructedDatatype> yes                                 
-NOT A LEXEME    <constructedDatatype> -1                                  <dataType>           no              <constructedDatatype>
-#variantrecord  TK_RUID         53       TK_RUID                    <constructedDatatype> yes                                 
-NOT A LEXEME    <dataType>      -1                                  <declaration>        no              <dataType>          
-:               TK_COLON        53       TK_COLON                   <declaration>        yes                                 
-b5c6            TK_ID           53       TK_ID                      <declaration>        yes                                 
-eps             EPS             -1       EPS                        <global_or_not>      yes                                 
-NOT A LEXEME    <global_or_not> -1                                  <declaration>        no              <global_or_not>     
-;               TK_SEM          53       TK_SEM                     <declaration>        yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-eps             EPS             -1       EPS                        <declarations>       yes                                 
-NOT A LEXEME    <declarations>  -1                                  <declarations>       no              <declarations>      
-b5c6            TK_ID           54       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     54       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-b5c6            TK_ID           54       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <option_single_constructed> no              <oneExpansion>      
-tag             TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-eps             EPS             -1       EPS                        <moreExpansions>     yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <option_single_constructed> no              <moreExpansions>    
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
-+               TK_PLUS         54       TK_PLUS                    <lowPrecedenceOperators> yes                                 
-NOT A LEXEME    <lowPrecedenceOperators> -1                                  <expPrime>           no              <lowPrecedenceOperators>
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-d4              TK_ID           54       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <option_single_constructed> no              <oneExpansion>      
-s               TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-ln              TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <option_single_constructed> no              <moreExpansions>    
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-beginpoint      TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-x               TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-eps             EPS             -1       EPS                        <moreExpansions>     yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <expPrime>           no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
--               TK_MINUS        54       TK_MINUS                   <lowPrecedenceOperators> yes                                 
-NOT A LEXEME    <lowPrecedenceOperators> -1                                  <expPrime>           no              <lowPrecedenceOperators>
-NOT A LEXEME    <expPrime>      -1                                  <expPrime>           no              <expPrime>          
-b5c6            TK_ID           54       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <option_single_constructed> no              <oneExpansion>      
-s               TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-tr              TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <option_single_constructed> no              <moreExpansions>    
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-base            TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-beginpoint      TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-.               TK_DOT          54       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-y               TK_FIELDID      54       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-eps             EPS             -1       EPS                        <moreExpansions>     yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <expPrime>           no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <expPrime>           no              <expPrime>          
-;               TK_SEM          54       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <stmts>              no              <otherStmts>        
-b5              TK_ID           55       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     55       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-b5              TK_ID           55       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
-+               TK_PLUS         55       TK_PLUS                    <lowPrecedenceOperators> yes                                 
-NOT A LEXEME    <lowPrecedenceOperators> -1                                  <expPrime>           no              <lowPrecedenceOperators>
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-1               TK_NUM          55       TK_NUM          1          <var>                yes                                 
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <expPrime>           no              <term>              
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <expPrime>           no              <expPrime>          
-;               TK_SEM          55       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-d4              TK_ID           56       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <assignmentStmt>     no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <assignmentStmt> -1                                  <stmt>               no              <assignmentStmt>    
-<---            TK_ASSIGNOP     56       TK_ASSIGNOP                <assignmentStmt>     yes                                 
-b5c6            TK_ID           56       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <term>               no              <factor>            
-NOT A LEXEME    <term>          -1                                  <arithmeticExpression> no              <term>              
-/               TK_DIV          56       TK_DIV                     <highPrecedenceOperators> yes                                 
-NOT A LEXEME    <highPrecedenceOperators> -1                                  <termPrime>          no              <highPrecedenceOperators>
-NOT A LEXEME    <termPrime>     -1                                  <term>               no              <termPrime>         
-d5cb34567       TK_ID           56       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <factor>             no              <var>               
-NOT A LEXEME    <factor>        -1                                  <termPrime>          no              <factor>            
-eps             EPS             -1       EPS                        <termPrime>          yes                                 
-NOT A LEXEME    <termPrime>     -1                                  <termPrime>          no              <termPrime>         
-NOT A LEXEME    <arithmeticExpression> -1                                  <assignmentStmt>     no              <arithmeticExpression>
-eps             EPS             -1       EPS                        <expPrime>           yes                                 
-NOT A LEXEME    <expPrime>      -1                                  <arithmeticExpression> no              <expPrime>          
-;               TK_SEM          56       TK_SEM                     <assignmentStmt>     yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-write           TK_WRITE        57       TK_WRITE                   <ioStmt>             yes                                 
-NOT A LEXEME    <ioStmt>        -1                                  <stmt>               no              <ioStmt>            
-(               TK_OP           57       TK_OP                      <ioStmt>             yes                                 
-d4              TK_ID           57       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-eps             EPS             -1       EPS                        <option_single_constructed> yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-NOT A LEXEME    <var>           -1                                  <ioStmt>             no              <var>               
-)               TK_CL           57       TK_CL                      <ioStmt>             yes                                 
-;               TK_SEM          57       TK_SEM                     <ioStmt>             yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-write           TK_WRITE        58       TK_WRITE                   <ioStmt>             yes                                 
-NOT A LEXEME    <ioStmt>        -1                                  <stmt>               no              <ioStmt>            
-(               TK_OP           58       TK_OP                      <ioStmt>             yes                                 
-d4              TK_ID           58       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-.               TK_DOT          58       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <option_single_constructed> no              <oneExpansion>      
-s               TK_FIELDID      58       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-.               TK_DOT          58       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-ln              TK_FIELDID      58       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <option_single_constructed> no              <moreExpansions>    
-.               TK_DOT          58       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-beginpoint      TK_FIELDID      58       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-.               TK_DOT          58       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <moreExpansions>     no              <oneExpansion>      
-x               TK_FIELDID      58       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-eps             EPS             -1       EPS                        <moreExpansions>     yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <moreExpansions>     no              <moreExpansions>    
-NOT A LEXEME    <var>           -1                                  <ioStmt>             no              <var>               
-)               TK_CL           58       TK_CL                      <ioStmt>             yes                                 
-;               TK_SEM          58       TK_SEM                     <ioStmt>             yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-write           TK_WRITE        59       TK_WRITE                   <ioStmt>             yes                                 
-NOT A LEXEME    <ioStmt>        -1                                  <stmt>               no              <ioStmt>            
-(               TK_OP           59       TK_OP                      <ioStmt>             yes                                 
-b5c6            TK_ID           59       TK_ID                      <SingleOrRecId>      yes                                 
-NOT A LEXEME    <SingleOrRecId> -1                                  <var>                no              <SingleOrRecId>     
-.               TK_DOT          59       TK_DOT                     <oneExpansion>       yes                                 
-NOT A LEXEME    <oneExpansion>  -1                                  <option_single_constructed> no              <oneExpansion>      
-tag             TK_FIELDID      59       TK_FIELDID                 <oneExpansion>       yes                                 
-NOT A LEXEME    <option_single_constructed> -1                                  <SingleOrRecId>      no              <option_single_constructed>
-eps             EPS             -1       EPS                        <moreExpansions>     yes                                 
-NOT A LEXEME    <moreExpansions> -1                                  <option_single_constructed> no              <moreExpansions>    
-NOT A LEXEME    <var>           -1                                  <ioStmt>             no              <var>               
-)               TK_CL           59       TK_CL                      <ioStmt>             yes                                 
-;               TK_SEM          59       TK_SEM                     <ioStmt>             yes                                 
-NOT A LEXEME    <stmt>          -1                                  <otherStmts>         no              <stmt>              
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-eps             EPS             -1       EPS                        <otherStmts>         yes                                 
-NOT A LEXEME    <otherStmts>    -1                                  <otherStmts>         no              <otherStmts>        
-return          TK_RETURN       60       TK_RETURN                  <returnStmt>         yes                                 
-NOT A LEXEME    <returnStmt>    -1                                  <stmts>              no              <returnStmt>        
-eps             EPS             -1       EPS                        <optionalReturn>     yes                                 
-NOT A LEXEME    <optionalReturn> -1                                  <returnStmt>         no              <optionalReturn>    
-;               TK_SEM          60       TK_SEM                     <returnStmt>         yes                                 
-end             TK_END          61       TK_END                     <mainFunction>       yes                                 
+{ current_node, lexeme, token_name, node_symbol, line, parent_node_symbol, is_leaf? }
+          |
+          V
+{ TK_FUNID, _unionfunction, TK_FUNID, N/A, 4, <function>, yes }
+          |
+          V
+{ <function>, N/A, N/A, <function>, -1, <otherFunctions>, no }
+          |
+          V
+{ TK_INPUT, input, TK_INPUT, N/A, 4, <input_par>, yes }
+          |
+          V
+{ <input_par>, N/A, N/A, <input_par>, -1, <function>, no }
+          |
+          V
+{ TK_PARAMETER, parameter, TK_PARAMETER, N/A, 4, <input_par>, yes }
+          |
+          V
+{ TK_LIST, list, TK_LIST, N/A, 4, <input_par>, yes }
+          |
+          V
+{ TK_SQL, [, TK_SQL, N/A, 4, <input_par>, yes }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 4, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ TK_RUID, #two, TK_RUID, N/A, 4, <constructedDatatype>, yes }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <parameter_list>, no }
+          |
+          V
+{ <parameter_list>, N/A, N/A, <parameter_list>, -1, <input_par>, no }
+          |
+          V
+{ TK_ID, d5cc34, TK_ID, N/A, 4, <parameter_list>, yes }
+          |
+          V
+{ TK_COMMA, ,, TK_COMMA, N/A, 4, <remaining_list>, yes }
+          |
+          V
+{ <remaining_list>, N/A, N/A, <remaining_list>, -1, <parameter_list>, no }
+          |
+          V
+{ TK_RUID, #point, TK_RUID, N/A, 4, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <parameter_list>, no }
+          |
+          V
+{ <parameter_list>, N/A, N/A, <parameter_list>, -1, <remaining_list>, no }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 4, <parameter_list>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <remaining_list>, yes }
+          |
+          V
+{ <remaining_list>, N/A, N/A, <remaining_list>, -1, <parameter_list>, no }
+          |
+          V
+{ TK_SQR, ], TK_SQR, N/A, 4, <input_par>, yes }
+          |
+          V
+{ TK_OUTPUT, output, TK_OUTPUT, N/A, 5, <output_par>, yes }
+          |
+          V
+{ <output_par>, N/A, N/A, <output_par>, -1, <function>, no }
+          |
+          V
+{ TK_PARAMETER, parameter, TK_PARAMETER, N/A, 5, <output_par>, yes }
+          |
+          V
+{ TK_LIST, list, TK_LIST, N/A, 5, <output_par>, yes }
+          |
+          V
+{ TK_SQL, [, TK_SQL, N/A, 5, <output_par>, yes }
+          |
+          V
+{ TK_REAL, real, TK_REAL, N/A, 5, <primitiveDatatype>, yes }
+          |
+          V
+{ <primitiveDatatype>, N/A, N/A, <primitiveDatatype>, -1, <dataType>, no }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <parameter_list>, no }
+          |
+          V
+{ <parameter_list>, N/A, N/A, <parameter_list>, -1, <output_par>, no }
+          |
+          V
+{ TK_ID, d3, TK_ID, N/A, 5, <parameter_list>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <remaining_list>, yes }
+          |
+          V
+{ <remaining_list>, N/A, N/A, <remaining_list>, -1, <parameter_list>, no }
+          |
+          V
+{ TK_SQR, ], TK_SQR, N/A, 5, <output_par>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 5, <function>, yes }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 7, <typeDefinition>, yes }
+          |
+          V
+{ <typeDefinition>, N/A, N/A, <typeDefinition>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RUID, #two, TK_RUID, N/A, 7, <typeDefinition>, yes }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 8, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #point, TK_RUID, N/A, 8, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 8, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, beginpoint, TK_FIELDID, N/A, 8, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 8, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinitions>, N/A, N/A, <fieldDefinitions>, -1, <typeDefinition>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 9, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #point, TK_RUID, N/A, 9, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 9, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, endpoint, TK_FIELDID, N/A, 9, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 9, <fieldDefinition>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreFields>, yes }
+          |
+          V
+{ <moreFields>, N/A, N/A, <moreFields>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_ENDRECORD, endrecord, TK_ENDRECORD, N/A, 10, <typeDefinition>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <stmts>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <typeDefinitions>, yes }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <stmts>, N/A, N/A, <stmts>, -1, <function>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 13, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 13, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ TK_RUID, #two, TK_RUID, N/A, 13, <constructedDatatype>, yes }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 13, <declaration>, yes }
+          |
+          V
+{ TK_ID, b5b567, TK_ID, N/A, 13, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 13, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <stmts>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 14, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 14, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ TK_RUID, #one, TK_RUID, N/A, 14, <constructedDatatype>, yes }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 14, <declaration>, yes }
+          |
+          V
+{ TK_ID, b3, TK_ID, N/A, 14, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 14, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 15, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_RUID, #point, TK_RUID, N/A, 15, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 15, <declaration>, yes }
+          |
+          V
+{ TK_ID, d5, TK_ID, N/A, 15, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 15, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <declarations>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ TK_ID, b5b567, TK_ID, N/A, 16, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 16, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, c6, TK_ID, N/A, 16, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_MUL, *, TK_MUL, N/A, 16, <highPrecedenceOperators>, yes }
+          |
+          V
+{ <highPrecedenceOperators>, N/A, N/A, <highPrecedenceOperators>, -1, <termPrime>, no }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ TK_NUM, 2, TK_NUM, N/A, 16, <var>, yes }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <termPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <termPrime>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 16, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <stmts>, no }
+          |
+          V
+{ TK_ID, b3, TK_ID, N/A, 17, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 17, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, c6, TK_ID, N/A, 17, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ TK_MINUS, -, TK_MINUS, N/A, 17, <lowPrecedenceOperators>, yes }
+          |
+          V
+{ <lowPrecedenceOperators>, N/A, N/A, <lowPrecedenceOperators>, -1, <expPrime>, no }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_ID, c3, TK_ID, N/A, 17, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <expPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <expPrime>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 17, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_WHILE, while, TK_WHILE, N/A, 18, <iterativeStmt>, yes }
+          |
+          V
+{ <iterativeStmt>, N/A, N/A, <iterativeStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_OP, (, TK_OP, N/A, 18, <iterativeStmt>, yes }
+          |
+          V
+{ TK_ID, b5b567, TK_ID, N/A, 18, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <booleanExpression>, no }
+          |
+          V
+{ <booleanExpression>, N/A, N/A, <booleanExpression>, -1, <iterativeStmt>, no }
+          |
+          V
+{ TK_LE, <=, TK_LE, N/A, 18, <relationalOp>, yes }
+          |
+          V
+{ <relationalOp>, N/A, N/A, <relationalOp>, -1, <booleanExpression>, no }
+          |
+          V
+{ TK_ID, d5cc34, TK_ID, N/A, 18, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <booleanExpression>, no }
+          |
+          V
+{ TK_CL, ), TK_CL, N/A, 18, <iterativeStmt>, yes }
+          |
+          V
+{ TK_READ, read, TK_READ, N/A, 19, <ioStmt>, yes }
+          |
+          V
+{ <ioStmt>, N/A, N/A, <ioStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_OP, (, TK_OP, N/A, 19, <ioStmt>, yes }
+          |
+          V
+{ TK_ID, c3bd, TK_ID, N/A, 19, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <ioStmt>, no }
+          |
+          V
+{ TK_CL, ), TK_CL, N/A, 19, <ioStmt>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 19, <ioStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <iterativeStmt>, no }
+          |
+          V
+{ TK_ID, d3, TK_ID, N/A, 20, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 20, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, d3, TK_ID, N/A, 20, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ TK_PLUS, +, TK_PLUS, N/A, 20, <lowPrecedenceOperators>, yes }
+          |
+          V
+{ <lowPrecedenceOperators>, N/A, N/A, <lowPrecedenceOperators>, -1, <expPrime>, no }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_ID, c3bd, TK_ID, N/A, 20, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <expPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <expPrime>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 20, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <iterativeStmt>, no }
+          |
+          V
+{ TK_ID, b5b567, TK_ID, N/A, 21, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 21, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, b5b567, TK_ID, N/A, 21, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ TK_PLUS, +, TK_PLUS, N/A, 21, <lowPrecedenceOperators>, yes }
+          |
+          V
+{ <lowPrecedenceOperators>, N/A, N/A, <lowPrecedenceOperators>, -1, <expPrime>, no }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_NUM, 1, TK_NUM, N/A, 21, <var>, yes }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <expPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <expPrime>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 21, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <otherStmts>, yes }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_ENDWHILE, endwhile, TK_ENDWHILE, N/A, 22, <iterativeStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <otherStmts>, yes }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_RETURN, return, TK_RETURN, N/A, 23, <returnStmt>, yes }
+          |
+          V
+{ <returnStmt>, N/A, N/A, <returnStmt>, -1, <stmts>, no }
+          |
+          V
+{ TK_SQL, [, TK_SQL, N/A, 23, <optionalReturn>, yes }
+          |
+          V
+{ <optionalReturn>, N/A, N/A, <optionalReturn>, -1, <returnStmt>, no }
+          |
+          V
+{ TK_ID, d3, TK_ID, N/A, 23, <idList>, yes }
+          |
+          V
+{ <idList>, N/A, N/A, <idList>, -1, <optionalReturn>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <more_ids>, yes }
+          |
+          V
+{ <more_ids>, N/A, N/A, <more_ids>, -1, <idList>, no }
+          |
+          V
+{ TK_SQR, ], TK_SQR, N/A, 23, <optionalReturn>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 23, <returnStmt>, yes }
+          |
+          V
+{ TK_END, end, TK_END, N/A, 24, <function>, yes }
+          |
+          V
+{ <otherFunctions>, N/A, N/A, <otherFunctions>, -1, <program>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <otherFunctions>, yes }
+          |
+          V
+{ <otherFunctions>, N/A, N/A, <otherFunctions>, -1, <otherFunctions>, no }
+          |
+          V
+{ <program>, N/A, N/A, <program>, -1, ROOT, no }
+          |
+          V
+{ TK_MAIN, _main, TK_MAIN, N/A, 27, <mainFunction>, yes }
+          |
+          V
+{ <mainFunction>, N/A, N/A, <mainFunction>, -1, <program>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 28, <typeDefinition>, yes }
+          |
+          V
+{ <typeDefinition>, N/A, N/A, <typeDefinition>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RUID, #one, TK_RUID, N/A, 28, <typeDefinition>, yes }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 29, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_REAL, real, TK_REAL, N/A, 29, <primitiveDatatype>, yes }
+          |
+          V
+{ <primitiveDatatype>, N/A, N/A, <primitiveDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 29, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, x, TK_FIELDID, N/A, 29, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 29, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinitions>, N/A, N/A, <fieldDefinitions>, -1, <typeDefinition>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 30, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_REAL, real, TK_REAL, N/A, 30, <primitiveDatatype>, yes }
+          |
+          V
+{ <primitiveDatatype>, N/A, N/A, <primitiveDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 30, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, y, TK_FIELDID, N/A, 30, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 30, <fieldDefinition>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreFields>, yes }
+          |
+          V
+{ <moreFields>, N/A, N/A, <moreFields>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_ENDRECORD, endrecord, TK_ENDRECORD, N/A, 31, <typeDefinition>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <stmts>, no }
+          |
+          V
+{ TK_DEFINETYPE, definetype, TK_DEFINETYPE, N/A, 32, <definetypestmt>, yes }
+          |
+          V
+{ <definetypestmt>, N/A, N/A, <definetypestmt>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 32, <A>, yes }
+          |
+          V
+{ <A>, N/A, N/A, <A>, -1, <definetypestmt>, no }
+          |
+          V
+{ TK_RUID, #one, TK_RUID, N/A, 32, <definetypestmt>, yes }
+          |
+          V
+{ TK_AS, as, TK_AS, N/A, 32, <definetypestmt>, yes }
+          |
+          V
+{ TK_RUID, #point, TK_RUID, N/A, 32, <definetypestmt>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ TK_DEFINETYPE, definetype, TK_DEFINETYPE, N/A, 33, <definetypestmt>, yes }
+          |
+          V
+{ <definetypestmt>, N/A, N/A, <definetypestmt>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 33, <A>, yes }
+          |
+          V
+{ <A>, N/A, N/A, <A>, -1, <definetypestmt>, no }
+          |
+          V
+{ TK_RUID, #two, TK_RUID, N/A, 33, <definetypestmt>, yes }
+          |
+          V
+{ TK_AS, as, TK_AS, N/A, 33, <definetypestmt>, yes }
+          |
+          V
+{ TK_RUID, #line, TK_RUID, N/A, 33, <definetypestmt>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ TK_UNION, union, TK_UNION, N/A, 34, <typeDefinition>, yes }
+          |
+          V
+{ <typeDefinition>, N/A, N/A, <typeDefinition>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RUID, #four, TK_RUID, N/A, 34, <typeDefinition>, yes }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 35, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #line, TK_RUID, N/A, 35, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 35, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, ln, TK_FIELDID, N/A, 35, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 35, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinitions>, N/A, N/A, <fieldDefinitions>, -1, <typeDefinition>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 36, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #point, TK_RUID, N/A, 36, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 36, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, pt, TK_FIELDID, N/A, 36, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 36, <fieldDefinition>, yes }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 37, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <moreFields>, no }
+          |
+          V
+{ TK_RUID, #traingle, TK_RUID, N/A, 37, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 37, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, tr, TK_FIELDID, N/A, 37, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 37, <fieldDefinition>, yes }
+          |
+          V
+{ <moreFields>, N/A, N/A, <moreFields>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreFields>, yes }
+          |
+          V
+{ <moreFields>, N/A, N/A, <moreFields>, -1, <moreFields>, no }
+          |
+          V
+{ TK_ENDUNION, endunion, TK_ENDUNION, N/A, 38, <typeDefinition>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ TK_DEFINETYPE, definetype, TK_DEFINETYPE, N/A, 39, <definetypestmt>, yes }
+          |
+          V
+{ <definetypestmt>, N/A, N/A, <definetypestmt>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 39, <A>, yes }
+          |
+          V
+{ <A>, N/A, N/A, <A>, -1, <definetypestmt>, no }
+          |
+          V
+{ TK_RUID, #three, TK_RUID, N/A, 39, <definetypestmt>, yes }
+          |
+          V
+{ TK_AS, as, TK_AS, N/A, 39, <definetypestmt>, yes }
+          |
+          V
+{ TK_RUID, #triangle, TK_RUID, N/A, 39, <definetypestmt>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 40, <typeDefinition>, yes }
+          |
+          V
+{ <typeDefinition>, N/A, N/A, <typeDefinition>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RUID, #three, TK_RUID, N/A, 40, <typeDefinition>, yes }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 41, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #line, TK_RUID, N/A, 41, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 41, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, base, TK_FIELDID, N/A, 41, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 41, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinitions>, N/A, N/A, <fieldDefinitions>, -1, <typeDefinition>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 42, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #line, TK_RUID, N/A, 42, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 42, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, height, TK_FIELDID, N/A, 42, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 42, <fieldDefinition>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreFields>, yes }
+          |
+          V
+{ <moreFields>, N/A, N/A, <moreFields>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_ENDRECORD, endrecord, TK_ENDRECORD, N/A, 43, <typeDefinition>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ TK_DEFINETYPE, definetype, TK_DEFINETYPE, N/A, 44, <definetypestmt>, yes }
+          |
+          V
+{ <definetypestmt>, N/A, N/A, <definetypestmt>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_UNION, union, TK_UNION, N/A, 44, <A>, yes }
+          |
+          V
+{ <A>, N/A, N/A, <A>, -1, <definetypestmt>, no }
+          |
+          V
+{ TK_RUID, #four, TK_RUID, N/A, 44, <definetypestmt>, yes }
+          |
+          V
+{ TK_AS, as, TK_AS, N/A, 44, <definetypestmt>, yes }
+          |
+          V
+{ TK_RUID, #shape, TK_RUID, N/A, 44, <definetypestmt>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 45, <typeDefinition>, yes }
+          |
+          V
+{ <typeDefinition>, N/A, N/A, <typeDefinition>, -1, <actualOrRedefined>, no }
+          |
+          V
+{ TK_RUID, #variantrecord, TK_RUID, N/A, 45, <typeDefinition>, yes }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 46, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_INT, int, TK_INT, N/A, 46, <primitiveDatatype>, yes }
+          |
+          V
+{ <primitiveDatatype>, N/A, N/A, <primitiveDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 46, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, tag, TK_FIELDID, N/A, 46, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 46, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinitions>, N/A, N/A, <fieldDefinitions>, -1, <typeDefinition>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 47, <fieldDefinition>, yes }
+          |
+          V
+{ <fieldDefinition>, N/A, N/A, <fieldDefinition>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_RUID, #shape, TK_RUID, N/A, 47, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <fieldtype>, no }
+          |
+          V
+{ <fieldtype>, N/A, N/A, <fieldtype>, -1, <fieldDefinition>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 47, <fieldDefinition>, yes }
+          |
+          V
+{ TK_FIELDID, s, TK_FIELDID, N/A, 47, <fieldDefinition>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 47, <fieldDefinition>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreFields>, yes }
+          |
+          V
+{ <moreFields>, N/A, N/A, <moreFields>, -1, <fieldDefinitions>, no }
+          |
+          V
+{ TK_ENDRECORD, endrecord, TK_ENDRECORD, N/A, 48, <typeDefinition>, yes }
+          |
+          V
+{ <actualOrRedefined>, N/A, N/A, <actualOrRedefined>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <typeDefinitions>, yes }
+          |
+          V
+{ <typeDefinitions>, N/A, N/A, <typeDefinitions>, -1, <typeDefinitions>, no }
+          |
+          V
+{ <stmts>, N/A, N/A, <stmts>, -1, <mainFunction>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 50, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 50, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ TK_RUID, #variantrecord, TK_RUID, N/A, 50, <constructedDatatype>, yes }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 50, <declaration>, yes }
+          |
+          V
+{ TK_ID, d4, TK_ID, N/A, 50, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 50, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <stmts>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 51, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_INT, int, TK_INT, N/A, 51, <primitiveDatatype>, yes }
+          |
+          V
+{ <primitiveDatatype>, N/A, N/A, <primitiveDatatype>, -1, <dataType>, no }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 51, <declaration>, yes }
+          |
+          V
+{ TK_ID, b5, TK_ID, N/A, 51, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 51, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 52, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_INT, int, TK_INT, N/A, 52, <primitiveDatatype>, yes }
+          |
+          V
+{ <primitiveDatatype>, N/A, N/A, <primitiveDatatype>, -1, <dataType>, no }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 52, <declaration>, yes }
+          |
+          V
+{ TK_ID, d5cb34567, TK_ID, N/A, 52, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 52, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ TK_TYPE, type, TK_TYPE, N/A, 53, <declaration>, yes }
+          |
+          V
+{ <declaration>, N/A, N/A, <declaration>, -1, <declarations>, no }
+          |
+          V
+{ TK_RECORD, record, TK_RECORD, N/A, 53, <constructedDatatype>, yes }
+          |
+          V
+{ <constructedDatatype>, N/A, N/A, <constructedDatatype>, -1, <dataType>, no }
+          |
+          V
+{ TK_RUID, #variantrecord, TK_RUID, N/A, 53, <constructedDatatype>, yes }
+          |
+          V
+{ <dataType>, N/A, N/A, <dataType>, -1, <declaration>, no }
+          |
+          V
+{ TK_COLON, :, TK_COLON, N/A, 53, <declaration>, yes }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 53, <declaration>, yes }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <global_or_not>, yes }
+          |
+          V
+{ <global_or_not>, N/A, N/A, <global_or_not>, -1, <declaration>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 53, <declaration>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <declarations>, yes }
+          |
+          V
+{ <declarations>, N/A, N/A, <declarations>, -1, <declarations>, no }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 54, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 54, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 54, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_FIELDID, tag, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreExpansions>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <option_single_constructed>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ TK_PLUS, +, TK_PLUS, N/A, 54, <lowPrecedenceOperators>, yes }
+          |
+          V
+{ <lowPrecedenceOperators>, N/A, N/A, <lowPrecedenceOperators>, -1, <expPrime>, no }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_ID, d4, TK_ID, N/A, 54, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_FIELDID, s, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, ln, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, beginpoint, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, x, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreExpansions>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <expPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ TK_MINUS, -, TK_MINUS, N/A, 54, <lowPrecedenceOperators>, yes }
+          |
+          V
+{ <lowPrecedenceOperators>, N/A, N/A, <lowPrecedenceOperators>, -1, <expPrime>, no }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <expPrime>, no }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 54, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_FIELDID, s, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, tr, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, base, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, beginpoint, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, y, TK_FIELDID, N/A, 54, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreExpansions>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <expPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <expPrime>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 54, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <stmts>, no }
+          |
+          V
+{ TK_ID, b5, TK_ID, N/A, 55, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 55, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, b5, TK_ID, N/A, 55, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ TK_PLUS, +, TK_PLUS, N/A, 55, <lowPrecedenceOperators>, yes }
+          |
+          V
+{ <lowPrecedenceOperators>, N/A, N/A, <lowPrecedenceOperators>, -1, <expPrime>, no }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_NUM, 1, TK_NUM, N/A, 55, <var>, yes }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <expPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <expPrime>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 55, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_ID, d4, TK_ID, N/A, 56, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <assignmentStmt>, N/A, N/A, <assignmentStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_ASSIGNOP, <---, TK_ASSIGNOP, N/A, 56, <assignmentStmt>, yes }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 56, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <term>, no }
+          |
+          V
+{ <term>, N/A, N/A, <term>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_DIV, /, TK_DIV, N/A, 56, <highPrecedenceOperators>, yes }
+          |
+          V
+{ <highPrecedenceOperators>, N/A, N/A, <highPrecedenceOperators>, -1, <termPrime>, no }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <term>, no }
+          |
+          V
+{ TK_ID, d5cb34567, TK_ID, N/A, 56, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <factor>, no }
+          |
+          V
+{ <factor>, N/A, N/A, <factor>, -1, <termPrime>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <termPrime>, yes }
+          |
+          V
+{ <termPrime>, N/A, N/A, <termPrime>, -1, <termPrime>, no }
+          |
+          V
+{ <arithmeticExpression>, N/A, N/A, <arithmeticExpression>, -1, <assignmentStmt>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <expPrime>, yes }
+          |
+          V
+{ <expPrime>, N/A, N/A, <expPrime>, -1, <arithmeticExpression>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 56, <assignmentStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_WRITE, write, TK_WRITE, N/A, 57, <ioStmt>, yes }
+          |
+          V
+{ <ioStmt>, N/A, N/A, <ioStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_OP, (, TK_OP, N/A, 57, <ioStmt>, yes }
+          |
+          V
+{ TK_ID, d4, TK_ID, N/A, 57, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <option_single_constructed>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <ioStmt>, no }
+          |
+          V
+{ TK_CL, ), TK_CL, N/A, 57, <ioStmt>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 57, <ioStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_WRITE, write, TK_WRITE, N/A, 58, <ioStmt>, yes }
+          |
+          V
+{ <ioStmt>, N/A, N/A, <ioStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_OP, (, TK_OP, N/A, 58, <ioStmt>, yes }
+          |
+          V
+{ TK_ID, d4, TK_ID, N/A, 58, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_FIELDID, s, TK_FIELDID, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, ln, TK_FIELDID, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, beginpoint, TK_FIELDID, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <moreExpansions>, no }
+          |
+          V
+{ TK_FIELDID, x, TK_FIELDID, N/A, 58, <oneExpansion>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreExpansions>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <moreExpansions>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <ioStmt>, no }
+          |
+          V
+{ TK_CL, ), TK_CL, N/A, 58, <ioStmt>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 58, <ioStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_WRITE, write, TK_WRITE, N/A, 59, <ioStmt>, yes }
+          |
+          V
+{ <ioStmt>, N/A, N/A, <ioStmt>, -1, <stmt>, no }
+          |
+          V
+{ TK_OP, (, TK_OP, N/A, 59, <ioStmt>, yes }
+          |
+          V
+{ TK_ID, b5c6, TK_ID, N/A, 59, <SingleOrRecId>, yes }
+          |
+          V
+{ <SingleOrRecId>, N/A, N/A, <SingleOrRecId>, -1, <var>, no }
+          |
+          V
+{ TK_DOT, ., TK_DOT, N/A, 59, <oneExpansion>, yes }
+          |
+          V
+{ <oneExpansion>, N/A, N/A, <oneExpansion>, -1, <option_single_constructed>, no }
+          |
+          V
+{ TK_FIELDID, tag, TK_FIELDID, N/A, 59, <oneExpansion>, yes }
+          |
+          V
+{ <option_single_constructed>, N/A, N/A, <option_single_constructed>, -1, <SingleOrRecId>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <moreExpansions>, yes }
+          |
+          V
+{ <moreExpansions>, N/A, N/A, <moreExpansions>, -1, <option_single_constructed>, no }
+          |
+          V
+{ <var>, N/A, N/A, <var>, -1, <ioStmt>, no }
+          |
+          V
+{ TK_CL, ), TK_CL, N/A, 59, <ioStmt>, yes }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 59, <ioStmt>, yes }
+          |
+          V
+{ <stmt>, N/A, N/A, <stmt>, -1, <otherStmts>, no }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <otherStmts>, yes }
+          |
+          V
+{ <otherStmts>, N/A, N/A, <otherStmts>, -1, <otherStmts>, no }
+          |
+          V
+{ TK_RETURN, return, TK_RETURN, N/A, 60, <returnStmt>, yes }
+          |
+          V
+{ <returnStmt>, N/A, N/A, <returnStmt>, -1, <stmts>, no }
+          |
+          V
+{ EPS, eps, EPS, N/A, -1, <optionalReturn>, yes }
+          |
+          V
+{ <optionalReturn>, N/A, N/A, <optionalReturn>, -1, <returnStmt>, no }
+          |
+          V
+{ TK_SEM, ;, TK_SEM, N/A, 60, <returnStmt>, yes }
+          |
+          V
+{ TK_END, end, TK_END, N/A, 61, <mainFunction>, yes }
