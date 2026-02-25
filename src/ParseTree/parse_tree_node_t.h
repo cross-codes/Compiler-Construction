@@ -5,15 +5,13 @@
 
 typedef struct parse_tree_node_t parse_tree_node_t;
 
-// Abstract representation of a tree node
-// This is using the LCRS approach (left child, right sibling), because
-// the children can be varying in number and that will be very hard to manage
+// Abstract representation of a tree node using a fixed-size array
 struct parse_tree_node_t {
   grammar_symbol_t symbol;
   lexer_record_t record;
 
-  parse_tree_node_t* left_child;
-  parse_tree_node_t* right_sibling;
+  int num_children;
+  parse_tree_node_t* children[MAXIMUM_SYMBOLS_PER_RULE];
 };
 
 extern parse_tree_node_t* create_terminal_node(lexer_record_t lexer_record);
