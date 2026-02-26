@@ -1,12 +1,3 @@
-/*
-* Group - 36
-* Akshaj Prashanth Rao - 2022B5A70289P
-* Sania Siddiqui - 2022B5A70395P
-* Avni Tongia - 2022B4A71312P
-* Nandini Banka - 2022B4A70592P
-* Shaswat - 2022B3A70518P
-*/
-
 #include "input_reader.h"
 #include <ctype.h>
 #include <stdbool.h>
@@ -24,13 +15,18 @@ static int load(input_reader_t* ir, int bufIndex) {
 static int next(input_reader_t* ir) {
   if (ir->fwd_idx >= ir->buffer_cnt[ir->current_buffer]) {
     if (ir->buffer_cnt[ir->current_buffer] < BUFFER_SIZE) {
+      ir->fwd_idx++;
       return EOF;
     }
 
-    ir->current_buffer = 1 - ir->current_buffer;
-    ir->fwd_idx        = 0;
+    ir->current_buffer  = 1 - ir->current_buffer;
+    ir->fwd_idx         = 0;
 
-    if (load(ir, ir->current_buffer) == 0) {
+    int finished_buffer = 1 - ir->current_buffer;
+    load(ir, finished_buffer);
+
+    if (ir->buffer_cnt[ir->current_buffer] == 0) {
+      ir->fwd_idx++;
       return EOF;
     }
   }
@@ -39,16 +35,13 @@ static int next(input_reader_t* ir) {
 }
 
 static char next_char(input_reader_t* ir) {
-  char c;
+  int c = next(ir);
 
-  while (true) {
-    c = next(ir);
-
-    if (c == EOF)
-      return EOF;
-
-    return c;
+  if (c == EOF) {
+    return EOF;
   }
+
+  return (char)c;
 }
 
 static void ret(input_reader_t* ir, int amt) {

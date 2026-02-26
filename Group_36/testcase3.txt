@@ -1,0 +1,14 @@
+_sum [int a , int b] [int result]
+;
+  type int : result ;
+  result := a + b ;
+  return [result] ;
+end
+
+main
+  type int : x ;
+  type int : y ;
+  type int : s ;
+  [s] := call _sum with parameters [x , y] ;
+  return ;
+end
