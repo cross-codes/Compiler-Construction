@@ -47,7 +47,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
   lx->curr_lxm[0]    = '\0';
 
   while (true) {
-    char c;
+    int c;
     switch (lx->dfa->state_num) {
       case 0:
         c = CALL_NOARGS(lx->reader, next_char);
