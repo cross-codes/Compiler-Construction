@@ -11,6 +11,7 @@
 #include <ctype.h>
 #include <stdarg.h>
 #include <stdbool.h>
+#include <string.h>
 #include <stdlib.h>
 
 #define ERROR_STATE 69
