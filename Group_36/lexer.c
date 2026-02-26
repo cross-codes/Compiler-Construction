@@ -460,9 +460,10 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
         } else {
           /* lx->curr_lxm[lex_len++] = c; */
           /* lx->curr_lxm[lex_len]   = '\0'; */
-          CALL(lx->reader, retract, 1);
-          CALL(lx->dfa, go_to, ERROR_STATE);
-          log_error(lx, "Invalid lexeme: %s", lx->curr_lxm);
+          /* CALL(lx->reader, retract, 1); */
+          /* CALL(lx->dfa, go_to, ERROR_STATE); */
+          /* log_error(lx, "Invalid lexeme: %s", lx->curr_lxm); */
+          CALL(lx->dfa, go_to, 36);
           continue;
         }
 
