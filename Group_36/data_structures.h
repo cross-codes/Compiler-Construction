@@ -11,6 +11,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <string.h>
 #include "defines.h"
 #include "lexerDef.h"
 #include "tokens.h"

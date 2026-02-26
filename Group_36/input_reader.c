@@ -62,8 +62,6 @@ static void ret(input_reader_t* ir, int amt) {
 }
 
 static void close(input_reader_t* ir) {
-  if (ir->src_file)
-    fclose(ir->src_file);
   free(ir);
 }
 
