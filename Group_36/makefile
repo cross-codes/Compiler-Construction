@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g -I./src 
+CFLAGS = -Wall -Wextra -std=gnu99 -g -I./src 
 TARGET = compiler
 
 ifeq ($(OS),Windows_NT)
