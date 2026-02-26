@@ -1,0 +1,9 @@
+main
+  type int : a ;
+  type int : b ;
+  type int : c ;
+  while ( ( a lt b ) and ( b lt c ) )
+    a := a + 1 ;
+  endwhile
+  return ;
+end

@@ -1,2 +1,0 @@
-It makes sense to add this, but it is not part of the language spec.
-<input_par> ===> EPS

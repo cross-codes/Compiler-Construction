@@ -1,0 +1,5 @@
+main
+  type int : x ;
+  x := 5 ;
+  return ;
+end
