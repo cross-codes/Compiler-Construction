@@ -18,7 +18,8 @@
 
 char ERROR_MSG[ERROR_BUF_MAX_SIZE];
 
-void dumpf(lexer_t* lx, FILE* file) {
+// Iterates through the entire source file, printing each valid token's metadata to the specified output.
+void dump_tokenized_file(lexer_t* lx, FILE* file) {
   while (true) {
     token_t token = CALL(lx, next_token, file);
     if (token == TK_EOF) {
@@ -30,6 +31,7 @@ void dumpf(lexer_t* lx, FILE* file) {
   }
 }
 
+// Formats and stores a descriptive lexical error message with the current line number.
 void log_error(lexer_t* lx, const char* fmt, ...) {
   char detail_buffer[256];
   va_list args;
@@ -41,6 +43,7 @@ void log_error(lexer_t* lx, const char* fmt, ...) {
            lx->reader->lnn, detail_buffer);
 }
 
+// Returns the next token after consuming appropriate characters
 token_t next_token(lexer_t* lx, FILE* err_file) {
   int lex_len        = 0;
   lx->dfa->state_num = 0;
@@ -460,9 +463,6 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
         } else {
           /* lx->curr_lxm[lex_len++] = c; */
           /* lx->curr_lxm[lex_len]   = '\0'; */
-          /* CALL(lx->reader, retract, 1); */
-          /* CALL(lx->dfa, go_to, ERROR_STATE); */
-          /* log_error(lx, "Invalid lexeme: %s", lx->curr_lxm); */
           CALL(lx->dfa, go_to, 36);
           continue;
         }
@@ -738,6 +738,7 @@ token_t next_token(lexer_t* lx, FILE* err_file) {
   }
 }
 
+// Returns the next lexer record instead of just token. This is used by the parser
 lexer_record_t next_record(lexer_t* lx) {
   token_t token;
   lexer_record_t record;
@@ -775,7 +776,7 @@ lexer_t* new_lexer(input_reader_t* reader, symbol_table_t* st, dfa_t* dfa) {
   lexer->st                  = st;
   lexer->dfa                 = dfa;
 
-  lexer->dump_tokenized_file = dumpf;
+  lexer->dump_tokenized_file = dump_tokenized_file;
   lexer->next_token          = next_token;
   lexer->next_record         = next_record;
 

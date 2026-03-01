@@ -19,6 +19,9 @@
 #define PARSE_SYN -2
 
 typedef struct parse_table_t parse_table_t;
+typedef struct parser_t parser_t;
+
+// PARSE-TABLE -------------------------
 
 // Abstract representation of the parse table from scratch
 struct parse_table_t {
@@ -53,7 +56,9 @@ struct parse_table_t {
 
 parse_table_t* new_parse_table(grammar_t* grammar);
 
-typedef struct parser_t parser_t;
+// -------------------------------------
+
+// PARSER ------------------------------
 
 // Abstract representation of the parser. Contains the grammar, the table and
 // the lexer for all functionality
@@ -62,8 +67,8 @@ struct parser_t {
   parse_table_t* table;
   lexer_t* lexer;
 
-  int last_line_reported;  // This is to prevent same line errors in panic mode
-  bool error_detected;  // For checking if the grammar is syntactically correct
+  int prev_error_line;  // This is to prevent same line errors in panic mode
+  bool error;  // For checking if the grammar is syntactically correct
 
   /*
    * Returns the root of the parse tree
@@ -87,4 +92,6 @@ struct parser_t {
   void (*call_destructor)(parser_t* self);
 };
 
-parser_t* new_parser(grammar_t* g, parse_table_t* pt, lexer_t* lex);
+parser_t* new_parser(grammar_t* grammar, parse_table_t* pt, lexer_t* lex);
+
+// -------------------------------------

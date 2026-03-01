@@ -14,6 +14,12 @@
 #include <stdint.h>
 #include <stdio.h>
 
+typedef struct lexer_record_t lexer_record_t;
+typedef struct symbol_table_t symbol_table_t;
+typedef struct symbol_table_entry_t symbol_table_entry_t;
+
+// DFA ---------------------------------
+
 typedef struct dfa_t dfa_t;
 
 struct dfa_t {
@@ -32,7 +38,9 @@ struct dfa_t {
  */
 extern dfa_t* new_DFA();
 
-typedef struct lexer_record_t lexer_record_t;
+// -------------------------------------
+
+// LEXER-RECORD ------------------------
 
 struct lexer_record_t {
   token_t token;
@@ -40,8 +48,9 @@ struct lexer_record_t {
   int line_num;
 };
 
-typedef struct symbol_table_t symbol_table_t;
-typedef struct symbol_table_entry_t symbol_table_entry_t;
+// -------------------------------------
+
+// SYMBOL-TABLE-ENTRIES ----------------
 
 // Abstract representation of an entry in the symbol table
 struct symbol_table_entry_t {
@@ -51,6 +60,9 @@ struct symbol_table_entry_t {
   struct symbol_table_entry_t* next;  // Hash collision chaining
 };
 
+// -------------------------------------
+
+// SYMBOL-TABLE ------------------------
 
 struct symbol_table_t {
   symbol_table_entry_t* buckets[SYMBOL_TABLE_MAX_SIZE];  // hashtable bucketss
@@ -94,3 +106,5 @@ struct symbol_table_t {
  * Creates a new symbol table instance. be sure to call preload_keywords!!!!!!!!
  */
 extern symbol_table_t* new_symbol_table();
+
+// -------------------------------------

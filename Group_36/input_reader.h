@@ -25,7 +25,7 @@ struct input_reader_t {
    *
    * Usage: CALL_NOARGS(ir, next_char)
    */
-  char (*next_char)(struct input_reader_t* ir);
+  int (*next_char)(struct input_reader_t* ir);
 
   /*
    * Retracts the pointers by the provided steps

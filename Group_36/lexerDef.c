@@ -14,6 +14,9 @@
 #include "data_structures.h"
 #include "lexerDef.h"
 
+// DFA ---------------------------------
+
+// Updates the DFA's internal state to the specified state number.
 static void transition_to(dfa_t* dfa, uint32_t state) {
   dfa->state_num = state;
 }
@@ -25,6 +28,12 @@ dfa_t* new_DFA() {
   return dfa;
 }
 
+// -------------------------------------
+
+
+// SYMBOL-TABLE ------------------------
+
+// Searches for a lexeme in the symbol table, creating and returning a new entry if not found.
 static symbol_table_entry_t* st_lookup_or_insert(symbol_table_t* st,
                                                  const char* lexeme,
                                                  token_t default_type,
@@ -56,6 +65,8 @@ static symbol_table_entry_t* st_lookup_or_insert(symbol_table_t* st,
   return new_entry;
 }
 
+
+// Populates the symbol table with reserved keywords to ensure they are recognized as specific tokens rather than general identifiers.
 static void pre_load_keywords(symbol_table_t* st) {
   st_lookup_or_insert(st, "with", TK_WITH, 0);
   st_lookup_or_insert(st, "parameters", TK_PARAMETERS, 0);
@@ -123,3 +134,5 @@ symbol_table_t* new_symbol_table() {
 
   return st;
 }
+
+// -------------------------------------

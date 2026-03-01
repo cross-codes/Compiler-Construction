@@ -19,6 +19,9 @@
 #include "lexerDef.h"
 #include "parser.h"
 
+// This project uses OOP style CALL and CALL_NOARGS macros
+// Please refer to defines.h to see their meaning. They are used throughout the proj
+
 void unimplemented();
 void run_lexical_analysis(char* argv[]);
 void run_parser(char* argv[], grammar_t* grammar, parse_table_t* pt);
@@ -34,7 +37,7 @@ int main(int argc, char* argv[]) {
   }
 
   grammar_t* grammar = new_grammar();
-  CALL(grammar, load_and_compute, "grammar.txt");
+  CALL(grammar, load, "grammar.txt");
   parse_table_t* pt = new_parse_table(grammar);
   CALL(pt, build, pt->sych_list, pt->sych_list_size);
 
@@ -102,7 +105,6 @@ void display_menu() {
 
 void run_lexical_analysis(char* argv[]) {
   FILE* src_file     = fopen(argv[1], "r");
-  FILE* dst_file     = fopen(argv[2], "w");
 
   symbol_table_t* st = new_symbol_table();
   CALL_NOARGS(st, pre_load_keywords);
@@ -110,13 +112,12 @@ void run_lexical_analysis(char* argv[]) {
   dfa_t* dfa         = new_DFA();
   input_reader_t* in = new_input_reader(src_file);
   lexer_t* lexer     = new_lexer(in, st, dfa);
-  CALL(lexer, dump_tokenized_file, dst_file);
-  fflush(dst_file);
+  CALL(lexer, dump_tokenized_file, stdout);
+  fflush(stdout);
 
   CALL_NOARGS(st, call_destructor);
   CALL_NOARGS(in, close);
   fclose(src_file);
-  fclose(dst_file);
   printf("Lexical analysis finished, check output file\n");
 }
 

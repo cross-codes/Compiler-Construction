@@ -1,11 +1,11 @@
 /*
-* Group - 36
-* Akshaj Prashanth Rao - 2022B5A70289P
-* Sania Siddiqui - 2022B5A70395P
-* Avni Tongia - 2022B4A71312P
-* Nandini Banka - 2022B4A70592P
-* Shaswat - 2022B3A70518P
-*/
+ * Group - 36
+ * Akshaj Prashanth Rao - 2022B5A70289P
+ * Sania Siddiqui - 2022B5A70395P
+ * Avni Tongia - 2022B4A71312P
+ * Nandini Banka - 2022B4A70592P
+ * Shaswat - 2022B3A70518P
+ */
 
 #include "parserDef.h"
 #include "data_structures.h"
@@ -15,7 +15,10 @@
 #include <string.h>
 
 
-static int dict_get_or_insert(grammar_dict_t* self, const char* lexeme) {
+// NON-TERMINAL DICTIONARY -------------
+
+// Maps a non-terminal string to a unique integer ID, inserting it into the dictionary if it doesn't exist.
+static int get_or_insert(grammar_dict_t* self, const char* lexeme) {
   uint32_t idx               = hash(lexeme) % GRAMMAR_HASH_SIZE;
   grammar_dict_entry_t* curr = self->buckets[idx];
 
@@ -24,11 +27,6 @@ static int dict_get_or_insert(grammar_dict_t* self, const char* lexeme) {
       return curr->id;
     }
     curr = curr->next;
-  }
-
-  if (self->num_non_terminals >= NUM_NONTERMINALS) {
-    fprintf(stderr, "More than expected nonterminals detected");
-    exit(EXIT_FAILURE);
   }
 
   grammar_dict_entry_t* new_entry =
@@ -43,7 +41,8 @@ static int dict_get_or_insert(grammar_dict_t* self, const char* lexeme) {
   return new_entry->id;
 }
 
-static int dict_lookup(grammar_dict_t* self, const char* lexeme) {
+// Retrieves the unique ID of a non-terminal by its string name, returning -1 if not found.
+static int lookup(grammar_dict_t* self, const char* lexeme) {
   uint32_t idx               = hash(lexeme) % GRAMMAR_HASH_SIZE;
   grammar_dict_entry_t* curr = self->buckets[idx];
 
@@ -56,8 +55,8 @@ static int dict_lookup(grammar_dict_t* self, const char* lexeme) {
   return -1;
 }
 
-static void dict_populate_from_file(grammar_dict_t* self,
-                                    const char* filepath) {
+
+static void fill(grammar_dict_t* self, const char* filepath) {
   FILE* fp = fopen(filepath, "r");
   char word[128];
   while (fscanf(fp, "%127s", word) == 1) {
@@ -69,7 +68,7 @@ static void dict_populate_from_file(grammar_dict_t* self,
   fclose(fp);
 }
 
-static void dict_destroy(grammar_dict_t* self) {
+static void destroy(grammar_dict_t* self) {
   for (int i = 0; i < GRAMMAR_HASH_SIZE; i++) {
     grammar_dict_entry_t* curr = self->buckets[i];
     while (curr) {
@@ -85,14 +84,21 @@ static void dict_destroy(grammar_dict_t* self) {
 grammar_dict_t* new_grammar_dict() {
   grammar_dict_t* dict     = (grammar_dict_t*)calloc(1, sizeof(grammar_dict_t));
 
-  dict->get_or_insert      = dict_get_or_insert;
-  dict->lookup             = dict_lookup;
-  dict->populate_from_file = dict_populate_from_file;
-  dict->destroy            = dict_destroy;
+  dict->get_or_insert      = get_or_insert;
+  dict->lookup             = lookup;
+  dict->populate_from_file = fill;
+  dict->destroy            = destroy;
 
   return dict;
 }
-static void grammar_compute_first(grammar_t* self) {
+
+// -------------------------------------
+
+// GRAMMAR -----------------------------
+
+// Iteratively computes the FIRST sets for all non-terminals in the grammar until no more changes occur.
+// The other one was per rule
+static void compute_first_sets(grammar_t* self) {
   bool changed;
 
   // Standard algorithm translated from the slides
@@ -140,7 +146,9 @@ static void grammar_compute_first(grammar_t* self) {
   } while (changed);
 }
 
-static void grammar_compute_follow(grammar_t* self) {
+
+// Iteratively computes the FOLLOW sets for all non-terminals until they stabilize.
+static void compute_follow_sets(grammar_t* self) {
   CALL(self->follow_sets[0], add, TK_EOF);
   bool changed;
 
@@ -151,8 +159,7 @@ static void grammar_compute_follow(grammar_t* self) {
       grammar_rule_t production = self->productions[i];
       int A                     = production.non_terminal_symbol;
 
-      for (size_t j = 0; j < production.body_length; j++) {
-        grammar_symbol_t sym = self->productions[i].body[j];
+      for (size_t j = 0; j < production.body_length; j++) { grammar_symbol_t sym = self->productions[i].body[j];
 
         if (sym.symbol_type == NON_TERMINAL) {
           int B                             = sym.non_terminal;
@@ -204,7 +211,8 @@ static void grammar_compute_follow(grammar_t* self) {
   } while (changed);
 }
 
-static void grammar_load_and_compute(grammar_t* self, const char* filepath) {
+// Parses a grammar file to initialize production rules and compute all FIRST and FOLLOW sets.
+static void load(grammar_t* self, const char* filepath) {
   CALL(self->nt_dict, populate_from_file, filepath);
 
   int num_nt        = self->nt_dict->num_non_terminals;
@@ -256,19 +264,19 @@ static void grammar_load_and_compute(grammar_t* self, const char* filepath) {
   }
   fclose(fp);
 
-  grammar_compute_first(self);
-  grammar_compute_follow(self);
+  compute_first_sets(self);
+  compute_follow_sets(self);
 }
 
-static terminal_set_t* grammar_get_first(grammar_t* self, int nt_id) {
+static terminal_set_t* get_first_set(grammar_t* self, int nt_id) {
   return self->first_sets[nt_id];
 }
 
-static terminal_set_t* grammar_get_follow(grammar_t* self, int nt_id) {
+static terminal_set_t* get_follow_set(grammar_t* self, int nt_id) {
   return self->follow_sets[nt_id];
 }
 
-static void grammar_print_sets(grammar_t* self) {
+static void print_sets(grammar_t* self) {
   for (int i = 0; i < self->nt_dict->num_non_terminals; i++) {
     printf("Nonterminal: %s\n", self->nt_dict->reverse_lookup[i]);
 
@@ -300,14 +308,16 @@ static void grammar_destroy(grammar_t* self) {
 }
 
 grammar_t* new_grammar() {
-  grammar_t* g        = calloc(1, sizeof(grammar_t));
-  g->nt_dict          = new_grammar_dict();
+  grammar_t* g       = calloc(1, sizeof(grammar_t));
+  g->nt_dict         = new_grammar_dict();
 
-  g->load_and_compute = grammar_load_and_compute;
-  g->get_first        = grammar_get_first;
-  g->get_follow       = grammar_get_follow;
-  g->print_sets       = grammar_print_sets;
-  g->call_destructor  = grammar_destroy;
+  g->load            = load;
+  g->get_first_set   = get_first_set;
+  g->get_follow_set  = get_follow_set;
+  g->print_sets      = print_sets;
+  g->call_destructor = grammar_destroy;
 
   return g;
 }
+
+// -------------------------------------
