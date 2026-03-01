@@ -14,10 +14,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-
 // NON-TERMINAL DICTIONARY -------------
 
-// Maps a non-terminal string to a unique integer ID, inserting it into the dictionary if it doesn't exist.
+// Maps a non-terminal string to a unique integer ID, inserting it into the
+// dictionary if it doesn't exist.
 static int get_or_insert(grammar_dict_t* self, const char* lexeme) {
   uint32_t idx               = hash(lexeme) % GRAMMAR_HASH_SIZE;
   grammar_dict_entry_t* curr = self->buckets[idx];
@@ -41,7 +41,8 @@ static int get_or_insert(grammar_dict_t* self, const char* lexeme) {
   return new_entry->id;
 }
 
-// Retrieves the unique ID of a non-terminal by its string name, returning -1 if not found.
+// Retrieves the unique ID of a non-terminal by its string name, returning -1 if
+// not found.
 static int lookup(grammar_dict_t* self, const char* lexeme) {
   uint32_t idx               = hash(lexeme) % GRAMMAR_HASH_SIZE;
   grammar_dict_entry_t* curr = self->buckets[idx];
@@ -54,7 +55,6 @@ static int lookup(grammar_dict_t* self, const char* lexeme) {
   }
   return -1;
 }
-
 
 static void fill(grammar_dict_t* self, const char* filepath) {
   FILE* fp = fopen(filepath, "r");
@@ -96,8 +96,8 @@ grammar_dict_t* new_grammar_dict() {
 
 // GRAMMAR -----------------------------
 
-// Iteratively computes the FIRST sets for all non-terminals in the grammar until no more changes occur.
-// The other one was per rule
+// Iteratively computes the FIRST sets for all non-terminals in the grammar
+// until no more changes occur. The other one was per rule
 static void compute_first_sets(grammar_t* self) {
   bool changed;
 
@@ -146,8 +146,8 @@ static void compute_first_sets(grammar_t* self) {
   } while (changed);
 }
 
-
-// Iteratively computes the FOLLOW sets for all non-terminals until they stabilize.
+// Iteratively computes the FOLLOW sets for all non-terminals until they
+// stabilize.
 static void compute_follow_sets(grammar_t* self) {
   CALL(self->follow_sets[0], add, TK_EOF);
   bool changed;
@@ -159,7 +159,8 @@ static void compute_follow_sets(grammar_t* self) {
       grammar_rule_t production = self->productions[i];
       int A                     = production.non_terminal_symbol;
 
-      for (size_t j = 0; j < production.body_length; j++) { grammar_symbol_t sym = self->productions[i].body[j];
+      for (size_t j = 0; j < production.body_length; j++) {
+        grammar_symbol_t sym = self->productions[i].body[j];
 
         if (sym.symbol_type == NON_TERMINAL) {
           int B                             = sym.non_terminal;
@@ -211,7 +212,8 @@ static void compute_follow_sets(grammar_t* self) {
   } while (changed);
 }
 
-// Parses a grammar file to initialize production rules and compute all FIRST and FOLLOW sets.
+// Parses a grammar file to initialize production rules and compute all FIRST
+// and FOLLOW sets.
 static void load(grammar_t* self, const char* filepath) {
   CALL(self->nt_dict, populate_from_file, filepath);
 
