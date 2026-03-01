@@ -312,7 +312,6 @@ static void dfs(parser_t* self,
   char current_node[50] = "";
   int line              = -1;
   char token_name[50]   = "N/A";
-  char value[50]        = "N/A";
   char parent_node_sym[50];
   char is_leaf[10]     = "no";
   char node_symbol[50] = "N/A";
@@ -331,10 +330,6 @@ static void dfs(parser_t* self,
     sprintf(current_node, "%s", TOKEN_TO_STRING(node->symbol.terminal));
     line = node->record.line_num;
     sprintf(token_name, "%s", TOKEN_TO_STRING(node->symbol.terminal));
-
-    if (node->symbol.terminal == TK_NUM || node->symbol.terminal == TK_RNUM) {
-      sprintf(value, "%s", node->record.lexeme);
-    }
     sprintf(is_leaf, "yes");
 
   } else {
