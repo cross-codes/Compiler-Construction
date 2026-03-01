@@ -1,11 +1,11 @@
 /*
-* Group - 36
-* Akshaj Prashanth Rao - 2022B5A70289P
-* Sania Siddiqui - 2022B5A70395P
-* Avni Tongia - 2022B4A71312P
-* Nandini Banka - 2022B4A70592P
-* Shaswat - 2022B3A70518P
-*/
+ * Group - 36
+ * Akshaj Prashanth Rao - 2022B5A70289P
+ * Sania Siddiqui - 2022B5A70395P
+ * Avni Tongia - 2022B4A71312P
+ * Nandini Banka - 2022B4A70592P
+ * Shaswat - 2022B3A70518P
+ */
 
 #pragma once
 #include <stdbool.h>
@@ -20,6 +20,10 @@
 
 typedef struct grammar_dict_entry_t grammar_dict_entry_t;
 typedef struct grammar_dict_t grammar_dict_t;
+typedef struct grammar_t grammar_t;
+
+
+// NON-TERMINAL DICTIONARY -------------
 
 struct grammar_dict_entry_t {
   char* lexeme;
@@ -41,7 +45,10 @@ struct grammar_dict_t {
 
 extern grammar_dict_t* new_grammar_dict();
 
-typedef struct grammar_t grammar_t;
+// -------------------------------------
+
+
+// GRAMMAR -----------------------------
 
 // Abstract representation of the grammar
 struct grammar_t {
@@ -58,21 +65,21 @@ struct grammar_t {
    *
    * Usage: CALL(grammar, load_and_compute, fp)
    */
-  void (*load_and_compute)(grammar_t* self, const char* fp);
+  void (*load)(grammar_t* self, const char* fp);
 
   /*
    * Returns FIRST(x) for input x (non terminal id needs to be provided)
    *
    * Usage: CALL(grammar, get_first, nt_id)
    */
-  terminal_set_t* (*get_first)(grammar_t* self, int nt_id);
+  terminal_set_t* (*get_first_set)(grammar_t* self, int nt_id);
 
   /*
    * Returns FOLLOW(x) for input x (non terminal id needs to be provided)
    *
    * Usage: CALL(grammar, get_first, nt_id)
    */
-  terminal_set_t* (*get_follow)(grammar_t* self, int nt_id);
+  terminal_set_t* (*get_follow_set)(grammar_t* self, int nt_id);
 
   /*
    * Debugging utility to print sets
@@ -90,3 +97,5 @@ struct grammar_t {
 };
 
 extern grammar_t* new_grammar();
+
+// -------------------------------------

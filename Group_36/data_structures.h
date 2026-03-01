@@ -16,14 +16,26 @@
 #include "lexerDef.h"
 #include "tokens.h"
 
+// HASHING ALGORITHM --------------------
+
 // CRC32 hash algorithm
 uint32_t hash(const char* str);
+
+// --------------------------------------
+
+// TYPEDEFS -----------------------------
 
 typedef token_t terminal_t;
 typedef int non_terminal_t;
 typedef struct grammar_symbol_t grammar_symbol_t;
-
+typedef struct grammar_rule_t grammar_rule_t;
+typedef struct parse_tree_node_t parse_tree_node_t;
+typedef struct terminal_set_t terminal_set_t;
 typedef enum symbol_type_t { NON_TERMINAL, TERMINAL } symbol_type_t;
+
+// --------------------------------------
+
+// GRAMMAR-SYMBOL -----------------------
 
 // This is a structure to represent what a grammar symbol looks like
 // A grammar symbol could be a non terminal or a terminal
@@ -37,9 +49,10 @@ struct grammar_symbol_t {
   };  // UNION for one of each type
 };
 
-typedef struct parse_tree_node_t parse_tree_node_t;
+// --------------------------------------
 
-// Abstract representation of a tree node using a fixed-size array
+// PARSE-TREE-NODE ----------------------
+// Abstract representation of a tree node using a fixed-size array for chuildren
 struct parse_tree_node_t {
   grammar_symbol_t symbol;
   lexer_record_t record;
@@ -52,7 +65,9 @@ extern parse_tree_node_t* create_terminal_node(lexer_record_t lexer_record);
 extern parse_tree_node_t* create_non_terminal_node(non_terminal_t nt);
 extern void free_parse_tree(parse_tree_node_t* root);
 
-typedef struct grammar_rule_t grammar_rule_t;
+// --------------------------------------
+
+// GRAMMAR-RULE -------------------------
 
 // Struct for representing a production rule
 // The body is once again fixed size (10), and this is verified to be safe for
@@ -65,7 +80,9 @@ struct grammar_rule_t {
       body[MAXIMUM_SYMBOLS_PER_RULE];  // All of the terms in the RHJS
 };
 
-typedef struct terminal_set_t terminal_set_t;
+// --------------------------------------
+
+// SET FOR TERMINALS --------------------
 
 // Abstract representation of a set of terminals
 // Since the number of terminals and non-terminals is fixed, we are using
@@ -96,6 +113,10 @@ struct terminal_set_t {
 };
 
 extern terminal_set_t* new_terminal_set();
+
+// --------------------------------------
+
+// STACK ADT ----------------------------
 
 typedef struct stack_element_t stack_element_t;
 typedef struct stack_t parse_stack_t;
@@ -144,3 +165,5 @@ struct stack_t {
 
 extern parse_stack_t* new_stack();
 extern void free_stack(parse_stack_t* stack);
+
+// -------------------------------------

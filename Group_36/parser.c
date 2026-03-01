@@ -1,62 +1,69 @@
 /*
-* Group - 36
-* Akshaj Prashanth Rao - 2022B5A70289P
-* Sania Siddiqui - 2022B5A70395P
-* Avni Tongia - 2022B4A71312P
-* Nandini Banka - 2022B4A70592P
-* Shaswat - 2022B3A70518P
-*/
+ * Group - 36
+ * Akshaj Prashanth Rao - 2022B5A70289P
+ * Sania Siddiqui - 2022B5A70395P
+ * Avni Tongia - 2022B4A71312P
+ * Nandini Banka - 2022B4A70592P
+ * Shaswat - 2022B3A70518P
+ */
 
 #include "parser.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+
+// PARSE-TABLE -------------------------
+
+// Computes the FIRST set for a specific production rule by scanning its body from left to right.
+// FOLLOW set is in grammar definition (parseDef)
 static terminal_set_t* compute_rule_first(grammar_t* g, grammar_rule_t* rule) {
-  terminal_set_t* rule_first = new_terminal_set();
-  bool can_eps               = true;
+  terminal_set_t* first_set = new_terminal_set();
+  bool eps                  = true;
 
-  for (size_t i = 0; i < rule->body_length && can_eps; i++) {
-    grammar_symbol_t sym = rule->body[i];
+  for (size_t i = 0; i < rule->body_length && eps; i++) {
+    grammar_symbol_t symbol = rule->body[i];
 
-    if (sym.symbol_type == TERMINAL) {
-      CALL(rule_first, add, sym.terminal);
-      can_eps = false;
+    if (symbol.symbol_type == TERMINAL) {
+      CALL(first_set, add, symbol.terminal);
+      eps = false;
     } else {
-      terminal_set_t* nt_first = CALL(g, get_first, sym.non_terminal);
+      terminal_set_t* non_term_first =
+          CALL(g, get_first_set, symbol.non_terminal);
       for (int t = 0; t < NUM_TERMINALS; t++) {
-        if (t != EPS && nt_first->contains[t]) {
-          CALL(rule_first, add, t);
+        if (t != EPS && non_term_first->contains[t]) {
+          CALL(first_set, add, t);
         }
       }
-      if (!nt_first->contains[EPS]) {
-        can_eps = false;
+      if (!non_term_first->contains[EPS]) {
+        eps = false;
       }
     }
   }
 
-  if (can_eps || rule->body_length == 0) {
-    CALL(rule_first, add, EPS);
+  if (eps || rule->body_length == 0) {
+    CALL(first_set, add, EPS);
   }
 
-  return rule_first;
+  return first_set;
 }
 
+// Constructs the predictive parsing table and integrates synchronizing tokens for error recovery.
 static void pt_build(parse_table_t* self, token_t sychList[], int sychListSz) {
-  grammar_t* g = self->grammar;
-  int num_nt   = g->nt_dict->num_non_terminals;
+  grammar_t* grammar    = self->grammar;
+  int num_non_terminals = grammar->nt_dict->num_non_terminals;
 
-  for (int i = 0; i < num_nt; i++) {
+  for (int i = 0; i < num_non_terminals; i++) {
     for (int j = 0; j < NUM_TERMINALS; j++) {
       self->table[i][j] = PARSE_ERR;
     }
   }
 
-  for (int i = 0; i < g->num_rules; i++) {
-    grammar_rule_t* rule       = &g->productions[i];
+  for (int i = 0; i < grammar->num_rules; i++) {
+    grammar_rule_t* rule       = &grammar->productions[i];
     int lhs                    = rule->non_terminal_symbol;
 
-    terminal_set_t* rule_first = compute_rule_first(g, rule);
+    terminal_set_t* rule_first = compute_rule_first(grammar, rule);
 
     for (int t = 0; t < NUM_TERMINALS; t++) {
       if (rule_first->contains[t] && t != EPS) {
@@ -65,7 +72,7 @@ static void pt_build(parse_table_t* self, token_t sychList[], int sychListSz) {
     }
 
     if (rule_first->contains[EPS]) {
-      terminal_set_t* lhs_follow = CALL(g, get_follow, lhs);
+      terminal_set_t* lhs_follow = CALL(grammar, get_follow_set, lhs);
       for (int t = 0; t < NUM_TERMINALS; t++) {
         if (lhs_follow->contains[t] && t != EPS) {
           self->table[lhs][t] = rule->rule_number;
@@ -76,13 +83,13 @@ static void pt_build(parse_table_t* self, token_t sychList[], int sychListSz) {
     CALL_NOARGS(rule_first, call_destructor);
   }
 
-  for (int i = 0; i < num_nt; i++) {
+  for (int i = 0; i < num_non_terminals; i++) {
     for (int j = 0; j < sychListSz; j++) {
       if (self->table[i][sychList[j]] == PARSE_ERR) {
         self->table[i][sychList[j]] = PARSE_SYN;
       }
     }
-    terminal_set_t* lhs_follow = CALL(g, get_follow, i);
+    terminal_set_t* lhs_follow = CALL(grammar, get_follow_set, i);
     for (int j = 0; j < NUM_TERMINALS; j++) {
       if (self->table[i][j] == PARSE_ERR && lhs_follow->contains[j]) {
         self->table[i][j] = PARSE_SYN;
@@ -110,22 +117,22 @@ parse_table_t* new_parse_table(grammar_t* grammar) {
 
   // These are not causing the same errors as in the provided example, maybe
   // too aggressive
-  pt->sych_list[0] = TK_EOF;
-  pt->sych_list[1] = TK_SEM;
-  pt->sych_list[2] = TK_CL;
-  pt->sych_list[3] = TK_ENDRECORD;
-  pt->sych_list[4] = TK_ENDUNION;
-  pt->sych_list[5] = TK_END;
-  pt->sych_list[6] = TK_ELSE;
-  pt->sych_list[7] = TK_SQL;
-  pt->sych_list[8] = TK_THEN;
-  pt->sych_list[9] = TK_ENDWHILE;
-  pt->sych_list[10] = TK_ENDIF;
-  pt->sych_list_size = 11;
+  pt->sych_list[0]      = TK_EOF;
+  pt->sych_list[1]      = TK_SEM;
+  pt->sych_list[2]      = TK_CL;
+  pt->sych_list[3]      = TK_ENDRECORD;
+  pt->sych_list[4]      = TK_ENDUNION;
+  pt->sych_list[5]      = TK_END;
+  pt->sych_list[6]      = TK_ELSE;
+  pt->sych_list[7]      = TK_SQL;
+  pt->sych_list[8]      = TK_THEN;
+  pt->sych_list[9]      = TK_ENDWHILE;
+  pt->sych_list[10]     = TK_ENDIF;
+  pt->sych_list_size    = 11;
 
-  int num_nt        = grammar->nt_dict->num_non_terminals;
-  pt->table         = calloc(num_nt, sizeof(int*));
-  for (int i = 0; i < num_nt; i++) {
+  int num_non_terminals = grammar->nt_dict->num_non_terminals;
+  pt->table             = calloc(num_non_terminals, sizeof(int*));
+  for (int i = 0; i < num_non_terminals; i++) {
     pt->table[i] = calloc(NUM_TERMINALS, sizeof(int));
   }
 
@@ -136,6 +143,11 @@ parse_table_t* new_parse_table(grammar_t* grammar) {
   return pt;
 }
 
+// -------------------------------------
+
+// PARSER ------------------------------
+
+//Processes a production rule by creating child nodes in the parse tree and updating the parsing stack.
 static void expand_rule(parser_t* self,
                         parse_tree_node_t* parent_node,
                         int rule_id,
@@ -147,14 +159,11 @@ static void expand_rule(parser_t* self,
     parse_tree_node_t* eps_node = calloc(1, sizeof(parse_tree_node_t));
     eps_node->symbol            = rule->body[0];
 
-    lexer_record_t eps_record;
-    eps_record.token          = EPS;
-    eps_record.lexeme         = strdup("eps");
-    eps_record.line_num       = -1;
-    eps_node->record          = eps_record;
+    lexer_record_t eps_record   = {EPS, strdup("eps"), -1};
+    eps_node->record            = eps_record;
 
-    parent_node->children[0]  = eps_node;
-    parent_node->num_children = 1;
+    parent_node->children[0]    = eps_node;
+    parent_node->num_children   = 1;
 
     return;
   }
@@ -169,63 +178,60 @@ static void expand_rule(parser_t* self,
   }
 
   for (int i = rule->body_length - 1; i >= 0; i--) {
-    stack_element_t elem;
-    elem.symbol    = rule->body[i];
-    elem.tree_node = parent_node->children[i];
+    stack_element_t elem = {rule->body[i], parent_node->children[i]};
     CALL(stack, push, elem);
   }
 }
 
-static void panic(parser_t* self,
-                  parse_stack_t* stack,
-                  lexer_record_t* lookahead) {
+// Handles syntax errors by skipping tokens or popping the stack until a synchronizing state is reached.
+static void panic(parser_t* self, parse_stack_t* stack, lexer_record_t* ahead) {
   stack_element_t top_elem = CALL_NOARGS(stack, top);
-  int nt_id                = top_elem.symbol.non_terminal;
+  int non_terminal_id      = top_elem.symbol.non_terminal;
 
-  int prod_num = CALL(self->table, get_rule, nt_id, lookahead->token);
+  int prod_idx = CALL(self->table, get_rule, non_terminal_id, ahead->token);
 
-  if (prod_num == PARSE_ERR) {
-    if (self->last_line_reported < lookahead->line_num) {
+  if (prod_idx == PARSE_ERR) {
+    if (self->prev_error_line < ahead->line_num) {
       fprintf(stdout,
               "[PARSER ERROR, line Number %d]: Invalid token %s encountered "
               "with value "
               "%s stack top %s\n",
-              lookahead->line_num, TOKEN_TO_STRING(lookahead->token),
-              lookahead->lexeme, self->grammar->nt_dict->reverse_lookup[nt_id]);
-      self->last_line_reported = lookahead->line_num;
+              ahead->line_num, TOKEN_TO_STRING(ahead->token), ahead->lexeme,
+              self->grammar->nt_dict->reverse_lookup[non_terminal_id]);
+      self->prev_error_line = ahead->line_num;
     }
 
-    *lookahead = CALL_NOARGS(self->lexer, next_record);
-    prod_num   = CALL(self->table, get_rule, nt_id, lookahead->token);
+    *ahead   = CALL_NOARGS(self->lexer, next_record);
+    prod_idx = CALL(self->table, get_rule, non_terminal_id, ahead->token);
   }
 
-  if (prod_num == PARSE_SYN) {
-    if (lookahead->token != TK_EOF &&
-        self->last_line_reported < lookahead->line_num) {
+  if (prod_idx == PARSE_SYN) {
+    if (ahead->token != TK_EOF && self->prev_error_line < ahead->line_num) {
       fprintf(stdout,
               "[PARSER ERROR, line Number %d]: Invalid token %s encountered "
               "with value "
               "%s stack top %s\n",
-              lookahead->line_num, TOKEN_TO_STRING(lookahead->token),
-              lookahead->lexeme, self->grammar->nt_dict->reverse_lookup[nt_id]);
-      self->last_line_reported = lookahead->line_num;
+              ahead->line_num, TOKEN_TO_STRING(ahead->token), ahead->lexeme,
+              self->grammar->nt_dict->reverse_lookup[non_terminal_id]);
+      self->prev_error_line = ahead->line_num;
     }
 
     CALL_NOARGS(stack, pop);
   }
 }
 
-static parse_tree_node_t* parser_parse(parser_t* self) {
-  parse_tree_node_t* root  = calloc(1, sizeof(parse_tree_node_t));
-  parse_stack_t* s         = new_stack();
+// Main parsing loop that orchestrates the lexer, stack, and table to construct the parse tree.
+static parse_tree_node_t* parse(parser_t* self) {
+  parse_tree_node_t* root = calloc(1, sizeof(parse_tree_node_t));
+  parse_stack_t* stk      = new_stack();
 
-  lexer_record_t lookahead = CALL_NOARGS(self->lexer, next_record);
+  lexer_record_t ahead    = CALL_NOARGS(self->lexer, next_record);
 
-  stack_element_t eof_elem;
-  eof_elem.symbol.symbol_type = TERMINAL;
-  eof_elem.symbol.terminal    = TK_EOF;
-  eof_elem.tree_node          = NULL;
-  CALL(s, push, eof_elem);
+  stack_element_t dollar;
+  dollar.symbol.symbol_type = TERMINAL;
+  dollar.symbol.terminal    = TK_EOF;
+  dollar.tree_node          = NULL;
+  CALL(stk, push, dollar);
 
   stack_element_t start_elem;
   start_elem.symbol.symbol_type  = NON_TERMINAL;
@@ -233,61 +239,60 @@ static parse_tree_node_t* parser_parse(parser_t* self) {
   start_elem.tree_node           = root;
 
   root->symbol                   = start_elem.symbol;
-  CALL(s, push, start_elem);
+  CALL(stk, push, start_elem);
 
-  bool accepted        = false;
-  self->error_detected = false;
+  bool accepted = false;
+  self->error   = false;
 
   while (!accepted) {
-    stack_element_t t = CALL_NOARGS(s, top);
+    stack_element_t t = CALL_NOARGS(stk, top);
     /* printf("Stack peek: %d\n", t.symbol.terminal); */
 
     if (t.symbol.symbol_type == NON_TERMINAL) {
       int prod_num =
-          CALL(self->table, get_rule, t.symbol.non_terminal, lookahead.token);
+          CALL(self->table, get_rule, t.symbol.non_terminal, ahead.token);
 
       if (prod_num < 0) {  // PARSE_ERR or PARSE_SYN
-        self->error_detected = true;
-        panic(self, s, &lookahead);
+        self->error = true;
+        panic(self, stk, &ahead);
       } else {
-        CALL_NOARGS(s, pop);
-        expand_rule(self, t.tree_node, prod_num, s);
+        CALL_NOARGS(stk, pop);
+        expand_rule(self, t.tree_node, prod_num, stk);
       }
 
     } else {  // TERMINAL
-      if (t.symbol.terminal == TK_EOF && lookahead.token == TK_EOF) {
+      if (t.symbol.terminal == TK_EOF && ahead.token == TK_EOF) {
         accepted = true;
         break;
       }
 
-      if (t.symbol.terminal == lookahead.token) {
-        t.tree_node->record = lookahead;  // Attach lexer record to leaf node
-        CALL_NOARGS(s, pop);
-        lookahead = CALL_NOARGS(self->lexer, next_record);
+      if (t.symbol.terminal == ahead.token) {
+        t.tree_node->record = ahead;
+        CALL_NOARGS(stk, pop);
+        ahead = CALL_NOARGS(self->lexer, next_record);
       } else {
-        if (lookahead.token != TK_EOF &&
-            self->last_line_reported < lookahead.line_num) {
+        if (ahead.token != TK_EOF && self->prev_error_line < ahead.line_num) {
           fprintf(stdout,
                   "[PARSER ERROR, line Number: %d] The token %s for lexeme %s "
                   "does not "
                   "match the expected token %s\n",
-                  lookahead.line_num, TOKEN_TO_STRING(lookahead.token),
-                  lookahead.lexeme, TOKEN_TO_STRING(t.symbol.terminal));
-          self->last_line_reported = lookahead.line_num;
+                  ahead.line_num, TOKEN_TO_STRING(ahead.token), ahead.lexeme,
+                  TOKEN_TO_STRING(t.symbol.terminal));
+          self->prev_error_line = ahead.line_num;
         }
-        CALL_NOARGS(s, pop);
-        self->error_detected = true;
+        CALL_NOARGS(stk, pop);
+        self->error = true;
       }
     }
   }
 
-  if (self->error_detected) {
+  if (self->error) {
     printf("Program is not syntactically correct\n");
   } else {
     printf("Program is syntactically correct\n");
   }
 
-  free_stack(s);
+  free_stack(stk);
   return root;
 }
 
@@ -368,18 +373,20 @@ static void parser_destroy(parser_t* self) {
   free(self);
 }
 
-parser_t* new_parser(grammar_t* g, parse_table_t* pt, lexer_t* lex) {
-  parser_t* p           = calloc(1, sizeof(parser_t));
+parser_t* new_parser(grammar_t* grammar, parse_table_t* pt, lexer_t* lex) {
+  parser_t* p        = calloc(1, sizeof(parser_t));
 
-  p->grammar            = g;
-  p->table              = pt;
-  p->lexer              = lex;
-  p->last_line_reported = -1;
-  p->error_detected     = false;
+  p->grammar         = grammar;
+  p->table           = pt;
+  p->lexer           = lex;
+  p->prev_error_line = -1;
+  p->error           = false;
 
-  p->parse_grammar      = parser_parse;
-  p->inorder_walk       = inorder_walk;
-  p->call_destructor    = parser_destroy;
+  p->parse_grammar   = parse;
+  p->inorder_walk    = inorder_walk;
+  p->call_destructor = parser_destroy;
 
   return p;
 }
+
+// -------------------------------------

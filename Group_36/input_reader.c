@@ -1,8 +1,18 @@
+/*
+* Group - 36
+* Akshaj Prashanth Rao - 2022B5A70289P
+* Sania Siddiqui - 2022B5A70395P
+* Avni Tongia - 2022B4A71312P
+* Nandini Banka - 2022B4A70592P
+* Shaswat - 2022B3A70518P
+*/
+
 #include "input_reader.h"
 #include <ctype.h>
 #include <stdbool.h>
 #include <stdlib.h>
 
+// Fills a specific buffer from the source file and updates its character count.
 static int load(input_reader_t* ir, int bufIndex) {
   if (ir->src_file == NULL)
     return 0;
@@ -12,6 +22,7 @@ static int load(input_reader_t* ir, int bufIndex) {
   return n;
 }
 
+// Retrieves the next character, automatically swapping and reloading buffers as needed.
 static int next(input_reader_t* ir) {
   if (ir->fwd_idx >= ir->buffer_cnt[ir->current_buffer]) {
     if (ir->buffer_cnt[ir->current_buffer] < BUFFER_SIZE) {
@@ -34,7 +45,8 @@ static int next(input_reader_t* ir) {
   return (unsigned char)ir->buffer[ir->current_buffer][ir->fwd_idx++];
 }
 
-static char next_char(input_reader_t* ir) {
+// Returning int here might break code everywhere
+static int next_char(input_reader_t* ir) {
   int c = next(ir);
 
   if (c == EOF) {
@@ -44,6 +56,7 @@ static char next_char(input_reader_t* ir) {
   return (char)c;
 }
 
+// Moves the forward pointer backward by a specified amount, crossing buffer boundaries if necessary.
 static void ret(input_reader_t* ir, int amt) {
   for (int i = 0; i < amt; i++) {
     if (ir->fwd_idx == 0) {

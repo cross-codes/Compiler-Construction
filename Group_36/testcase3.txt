@@ -5,7 +5,7 @@ _sum [int a , int b] [int result]
   return [result] ;
 end
 
-main
+_main
   type int : x ;
   type int : y ;
   type int : s ;
