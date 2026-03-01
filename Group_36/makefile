@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=gnu99 -g -I./src 
-TARGET = compiler
+TARGET = stage1exe
 
 ifeq ($(OS),Windows_NT)
     SRCS := $(wildcard src/*.c) $(wildcard src/*/*.c) $(wildcard src/*/*/*.c)
