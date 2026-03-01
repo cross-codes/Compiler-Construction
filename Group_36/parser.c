@@ -266,6 +266,58 @@ static parse_tree_node_t* parse(parser_t* self) {
   return root;
 }
 
+static void print_details_to_file(parser_t* self,
+                                  parse_tree_node_t* node,
+                                  parse_tree_node_t* parent,
+                                  FILE* fp,
+                                  bool* is_first) {
+  if (node == NULL)
+    return;
+
+  bool is_terminal = (node->symbol.symbol_type == TERMINAL);
+
+  const char* lexeme =
+      (is_terminal && node->record.lexeme) ? node->record.lexeme : "----";
+
+  const char* current_node =
+      is_terminal
+          ? TOKEN_TO_STRING(node->symbol.terminal)
+          : self->grammar->nt_dict->reverse_lookup[node->symbol.non_terminal];
+
+  char line_str[20];
+  if (is_terminal) {
+    sprintf(line_str, "%d", node->record.line_num);
+  } else {
+    strcpy(line_str, "----");
+  }
+
+  const char* token_name =
+      is_terminal ? TOKEN_TO_STRING(node->symbol.terminal) : "----";
+
+  char value_str[30] = "----";
+  if (is_terminal) {
+    if (node->symbol.terminal == TK_NUM || node->symbol.terminal == TK_RNUM) {
+      strcpy(value_str, node->record.lexeme);
+    }
+  }
+
+  const char* parent_sym =
+      parent
+          ? self->grammar->nt_dict->reverse_lookup[parent->symbol.non_terminal]
+          : "ROOT";
+
+  const char* is_leaf = is_terminal ? "yes" : "no";
+
+  const char* node_symbol =
+      !is_terminal
+          ? self->grammar->nt_dict->reverse_lookup[node->symbol.non_terminal]
+          : "----";
+
+  fprintf(fp, "%-20s %-20s %-10s %-20s %-20s %-20s %-15s %-25s\n", lexeme,
+          current_node, line_str, token_name, value_str, parent_sym, is_leaf,
+          node_symbol);
+}
+
 static void dfs(parser_t* self,
                 parse_tree_node_t* node,
                 parse_tree_node_t* parent,
@@ -278,39 +330,7 @@ static void dfs(parser_t* self,
     dfs(self, node->children[0], node, fp, is_first);
   }
 
-  const char* lexeme =
-      (node->symbol.symbol_type == TERMINAL && node->record.lexeme)
-          ? node->record.lexeme
-          : "N/A";
-  int line =
-      (node->symbol.symbol_type == TERMINAL) ? node->record.line_num : -1;
-  const char* token_name = (node->symbol.symbol_type == TERMINAL)
-                               ? TOKEN_TO_STRING(node->symbol.terminal)
-                               : "N/A";
-  const char* is_leaf = (node->symbol.symbol_type == TERMINAL) ? "yes" : "no";
-
-  const char* current_node =
-      (node->symbol.symbol_type == TERMINAL)
-          ? TOKEN_TO_STRING(node->symbol.terminal)
-          : self->grammar->nt_dict->reverse_lookup[node->symbol.non_terminal];
-
-  const char* node_symbol =
-      (node->symbol.symbol_type != TERMINAL)
-          ? self->grammar->nt_dict->reverse_lookup[node->symbol.non_terminal]
-          : "N/A";
-
-  const char* parent_sym =
-      parent
-          ? self->grammar->nt_dict->reverse_lookup[parent->symbol.non_terminal]
-          : "ROOT";
-
-  if (!(*is_first)) {
-    fprintf(fp, "          |\n          V\n");
-  }
-  *is_first = false;
-
-  fprintf(fp, "{ %s, %s, %s, %s, %d, %s, %s }\n", current_node, lexeme,
-          token_name, node_symbol, line, parent_sym, is_leaf);
+  print_details_to_file(self, node, parent, fp, is_first);
 
   for (int i = 1; i < node->num_children; i++) {
     dfs(self, node->children[i], node, fp, is_first);
@@ -318,10 +338,14 @@ static void dfs(parser_t* self,
 }
 
 static void inorder_walk(parser_t* self, parse_tree_node_t* root, FILE* fp) {
+  fprintf(fp, "%-20s %-20s %-10s %-20s %-20s %-20s %-15s %-25s\n", "lexeme",
+          "CurrentNode", "lineno", "tokenName", "valueIfNumber",
+          "parentNodeSymbol", "isLeafNode(yes/no)", "NodeSymbol");
+
   fprintf(fp,
-          "{ current_node, lexeme, token_name, node_symbol, line, "
-          "parent_node_symbol, is_leaf? }\n");
-  fprintf(fp, "          |\n          V\n");
+          "--------------------------------------------------------------------"
+          "--------------------------------------------------------------------"
+          "---------------\n");
 
   bool is_first = true;
   dfs(self, root, NULL, fp, &is_first);

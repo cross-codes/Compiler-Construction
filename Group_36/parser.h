@@ -15,8 +15,8 @@
 #include "lexer.h"
 #include "data_structures.h"
 
-#define PARSE_ERR -1
-#define PARSE_SYN -2
+#define PARSE_ERR -200
+#define PARSE_SYN -1
 
 typedef struct parse_table_t parse_table_t;
 typedef struct parser_t parser_t;
