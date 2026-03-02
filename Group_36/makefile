@@ -1,3 +1,10 @@
+# Group - 36
+# Akshaj Prashanth Rao - 2022B5A70289P
+# Sania Siddiqui - 2022B5A70395P
+# Avni Tongia - 2022B4A71312P
+# Nandini Banka - 2022B4A70592P
+# Shaswat - 2022B3A70518P
+
 CC = gcc
 CFLAGS = -Wall -Wextra -std=gnu99 -g -I./src 
 TARGET = stage1exe
